@@ -4,7 +4,6 @@ import styles from './Navigation.module.css';
 import GymsterLogo from '@/assets/images/gymster-dark.png';
 import { Menu, X, Trophy, LayoutDashboard, Users, Flame, User, Settings } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import ThemePicker from '../ThemePicker/ThemePicker';
 
 type NavigationProps = {
   open: boolean;
@@ -49,7 +48,6 @@ export default function Navigation({ open, setOpen }: NavigationProps) {
               {item.label}
             </Link>
           ))}
-          <ThemePicker />
         </div>
         <div className={styles.bottomLinks}>
           {navItems.slice(-2).map((item) => (

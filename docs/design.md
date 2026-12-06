@@ -16,23 +16,28 @@ colours, chunky type, hard edges, nothing glossy.
 
 ## Tokens (set in `src/styles/theme.css`)
 
-| Token               | Value                             | Use                                  |
-| ------------------- | --------------------------------- | ------------------------------------ |
-| `--bg`              | `#151515`                         | Page background (logo background)    |
-| `--surface`         | `#1e1e1e`                         | Panels, rows                         |
-| `--surface-border`  | `#e8e8e8`                         | 2px outlines (logo off-white)        |
-| `--text`            | `#e8e8e8`                         | Body text                            |
-| `--text-muted`      | `#8a8a8a`                         | Secondary text                       |
-| `--accent`          | `#f2c230` (scoreboard amber)      | Logged state, primary button, rank 1 |
-| `--accent-contrast` | `#151515`                         | Text on accent                       |
-| `--danger`          | `#e5533d`                         | Destructive actions only             |
-| `--radius`          | `2px`                             |                                      |
-| `--border`          | `2px solid var(--surface-border)` |                                      |
-| `--shadow-hard`     | `3px 3px 0 var(--surface-border)` | Raised buttons/panels                |
-| `--font-display`    | `'Black Ops One', system-ui`      | Headings, big numbers, rank          |
-| `--font-body`       | `'Barlow Condensed', system-ui`   | Everything else                      |
+| Token               | Value                             | Use                                                         |
+| ------------------- | --------------------------------- | ----------------------------------------------------------- |
+| `--bg`              | `#151515`                         | Page background (logo background)                           |
+| `--surface`         | `#1e1e1e`                         | Panels, rows                                                |
+| `--surface-border`  | `#e8e8e8`                         | 2px outlines (logo off-white)                               |
+| `--text`            | `#e8e8e8`                         | Body text                                                   |
+| `--text-muted`      | `#8a8a8a`                         | Secondary text                                              |
+| `--accent`          | `#f2c230` (scoreboard amber)      | Logged state, primary button, rank 1                        |
+| `--accent-contrast` | `#151515`                         | Text on accent                                              |
+| `--danger`          | `#e5533d`                         | Destructive actions only                                    |
+| `--radius`          | `2px`                             |                                                             |
+| `--border-width`    | `2px`                             | Outlines: `var(--border-width) solid var(--surface-border)` |
+| `--line-muted`      | `#3a3a3a`                         | Dashed row dividers                                         |
+| `--surface-raised`  | `#262626`                         | Hover/raised surfaces                                       |
+| `--shadow-hard`     | `3px 3px 0 var(--surface-border)` | Raised buttons/panels                                       |
+| `--font-display`    | `'Black Ops One', system-ui`      | Headings, big numbers, rank                                 |
+| `--font-body`       | `'Barlow Condensed', system-ui`   | Everything else                                             |
 
-Both fonts are already used in `src/index.css`. Don't add more typefaces.
+Both fonts load from Google Fonts in `index.html`. Don't add more typefaces.
+
+Spacing (`--space-1`…`--space-7`: 4–48px), type sizes (`--text-xs`…`--text-2xl`) and `--tap` (44px)
+are also tokens. The legacy aliases at the bottom of `theme.css` exist only for pre-MVP components.
 
 ## Type scale
 

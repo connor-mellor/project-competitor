@@ -1,89 +1,46 @@
-/* MyBoards.module.css */
 .myBoardsContainer {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
-  padding: 1.5rem;
-  background: var(--surface);
-  border: 1px solid var(--surface-border);
-  border-radius: var(--radius);
-  box-shadow: var(--panel-shadow);
-  color: var(--text);
+  gap: var(--space-5);
 }
 
 .totalSessionsContainer {
   display: flex;
   align-items: baseline;
-  gap: 0.75rem;
+  justify-content: center;
+  gap: var(--space-3);
 }
 
 .totalSessionsContainer p {
   color: var(--text-muted);
-  margin: 0;
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .tabs {
   display: flex;
-  gap: 0.5rem;
+  border: var(--border-width) solid var(--surface-border);
 }
 
 .tabButton {
   flex: 1;
-  padding: 0.6rem 1rem;
-  font: inherit;
+  min-height: var(--tap);
+  padding: var(--space-2) var(--space-4);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--text);
-  background: var(--tab-bg);
-  border: 1px solid var(--surface-border);
-  border-radius: var(--radius);
+  background: transparent;
+  border: none;
   cursor: pointer;
-  text-shadow: var(--text-shadow);
+}
+
+.tabButton + .tabButton {
+  border-left: var(--border-width) solid var(--surface-border);
 }
 
 .tabButton.active {
-  background: var(--tab-active-bg);
-  color: var(--tab-active-text);
-}
-
-/* ---------- RuneScape-only structure ---------- */
-
-:global([data-theme='runescape']) .myBoardsContainer {
-  max-width: 760px;
-  margin-inline: auto;
-  border: 2px solid #1e1a12;
-  outline: 2px solid #6b6054;
-  outline-offset: -6px;
-}
-
-:global([data-theme='runescape']) .totalSessionsContainer {
-  justify-content: center;
-  padding: 0.5rem;
-  background: rgb(0 0 0 / 0.25);
-  box-shadow:
-    inset 1px 1px 0 #1e1a12,
-    inset -1px -1px 0 #6b6054;
-}
-
-/* big "total level" number in RS yellow */
-:global([data-theme='runescape']) .totalSessionsContainer > :first-child {
-  color: #ffff00;
-  font-size: 2rem;
-}
-
-:global([data-theme='runescape']) .tabButton {
-  /* raised stone button */
-  box-shadow:
-    inset 1px 1px 0 #6b6054,
-    inset -1px -1px 0 #2a2319;
-  text-transform: none;
-}
-
-:global([data-theme='runescape']) .tabButton:hover {
-  color: #ffffff;
-}
-
-:global([data-theme='runescape']) .tabButton.active {
-  /* pressed-in, like a selected interface tab */
-  box-shadow:
-    inset 1px 1px 0 #2a2319,
-    inset -1px -1px 0 #8a7c68;
+  background: var(--surface-border);
+  color: var(--bg);
 }

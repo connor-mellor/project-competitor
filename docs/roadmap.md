@@ -9,7 +9,7 @@ See `workflow.md` for how to pick a task and what "done" means.
 | ---- | --------------------------------------- | ------ | ---- |
 | M0-1 | Context docs (`CLAUDE.md`, `docs/`)     | done   | –    |
 | M0-2 | Add Vitest + `npm test`                 | done   | –    |
-| M0-3 | Remove themes; retro tokens and base UI | todo   | –    |
+| M0-3 | Remove themes; retro tokens and base UI | done   | –    |
 | M0-4 | New mock data model and `mockDb` API    | todo   | M0-2 |
 | M0-5 | Route and nav restructure               | todo   | M0-3 |
 
@@ -20,6 +20,8 @@ Add one sample test. _AC:_ `npm test` exits 0. CI-friendly.
 RuneScape CSS) and hard-code the copy it supplied. Rewrite the tokens in `src/styles/theme.css`
 per `design.md`, and add `Button`, `Input`, `StatTile` and `Panel` components. _AC:_ no theme
 code remains; no raw hex values in new component CSS; existing pages still render.
+_Note:_ legacy `index.css` (2.1k lines from the old HTML app) was replaced; old var names are
+aliased in `theme.css` until M4-3. ESLint now allows `_`-prefixed unused vars.
 
 **M0-4**: Replace the `members`/`seasons`/`sessions` mocks with `users`, `boards`,
 `board_members` and `logs` per `data-model.md` (seed 4 users, 2 boards with overlapping members,

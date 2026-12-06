@@ -18,7 +18,6 @@ npm test         # Vitest (jsdom), runs once — must pass before any commit
 npx prettier --write <files>   # format files you touched
 ```
 
-
 ## Where things are
 
 - `src/pages/`: one folder per route (`Page.tsx`, `Page.module.css`, `index.ts`)

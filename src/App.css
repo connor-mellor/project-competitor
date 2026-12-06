@@ -1,17 +1,31 @@
+.app {
+  min-height: 100vh;
+}
+
+.content {
+  min-height: 100vh;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: var(--space-7) var(--space-4) var(--space-6);
+  transition: margin-left 0.25s ease;
+}
+
 .navBackdrop {
   display: none;
 }
 
-@media (max-width: 768px) {
-  .app.navOpen .content {
-    margin-left: 0 !important;
+@media (min-width: 769px) {
+  .navOpen .content {
+    margin-left: max(260px, calc((100vw - 760px) / 2));
   }
+}
 
+@media (max-width: 768px) {
   .navBackdrop {
     display: block;
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.5);
+    background: rgb(0 0 0 / 0.6);
     z-index: 99;
     opacity: 0;
     pointer-events: none;

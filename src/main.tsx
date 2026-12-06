@@ -4,15 +4,12 @@ import './index.css';
 import { BrowserRouter } from 'react-router-dom';
 import App from './App.tsx';
 import { AuthProvider } from '@/hooks/AuthProvider';
-import { ThemeProvider } from '@/themes/ThemeProvider';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <BrowserRouter>
       <AuthProvider>
-        <ThemeProvider>
-          <App />
-        </ThemeProvider>
+        <App />
       </AuthProvider>
     </BrowserRouter>
   </StrictMode>

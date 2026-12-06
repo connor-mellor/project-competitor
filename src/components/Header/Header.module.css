@@ -1,28 +1,23 @@
 .header {
-  padding: 1rem;
+  padding: var(--space-4) 0 var(--space-5);
   text-align: center;
 }
 
 .title {
-  display: flex;
-  justify-content: center;
-  font-family: 'Black Ops One', cursive;
-  font-size: clamp(3rem, 12vw, 6rem);
-  letter-spacing: 0.05em;
-  line-height: 0.9;
+  font-size: clamp(var(--text-2xl), 12vw, 64px);
+  line-height: 0.95;
   color: var(--text);
-  text-shadow: 0 0 40px rgba(255, 60, 60, 0.3);
 }
 
-.title span {
-  color: var(--accent);
+.accent {
   display: block;
+  color: var(--accent);
 }
 
 .subtitle {
-  font-size: 0.85rem;
-  letter-spacing: 0.3em;
+  margin-top: var(--space-2);
+  font-size: var(--text-xs);
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--muted);
-  margin-top: 0.5rem;
+  color: var(--text-muted);
 }

@@ -7,24 +7,22 @@ import CountdownBar from '@/components/CountdownBar';
 import Board from '@/components/Board';
 
 import { useState } from 'react';
-import { useTerm } from '@/themes/useTheme';
 
 type Tab = 'all' | 'weekly';
 
 export default function MyBoards() {
   const [tab, setTab] = useState<Tab>('all');
-  const t = useTerm();
 
   return (
     <section className={styles.myBoardsContainer}>
       <Header
-        titleSectionOne={t('titleOne')}
-        titleSectionTwo={t('titleTwo')}
-        subtitle={t('subtitle')}
+        titleSectionOne="MY"
+        titleSectionTwo="BOARDS"
+        subtitle="Who's actually putting in the work"
       />
       <div className={styles.totalSessionsContainer}>
         <TotalSessions />
-        <p>{t('daysLogged')}</p>
+        <p>days logged collectively this season</p>
       </div>
       <CountdownBar />
       <div className={styles.tabs} role="tablist">
@@ -34,7 +32,7 @@ export default function MyBoards() {
           className={`${styles.tabButton} ${tab === 'all' ? styles.active : ''}`}
           onClick={() => setTab('all')}
         >
-          {t('tabAllTime')}
+          All Time
         </button>
         <button
           role="tab"
@@ -42,7 +40,7 @@ export default function MyBoards() {
           className={`${styles.tabButton} ${tab === 'weekly' ? styles.active : ''}`}
           onClick={() => setTab('weekly')}
         >
-          {t('tabThisWeek')}
+          This Week
         </button>
       </div>
       <Board />
