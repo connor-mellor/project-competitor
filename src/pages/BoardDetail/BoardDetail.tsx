@@ -1,10 +1,70 @@
-import Header from '@/components/Header';
+import { Link, useParams } from 'react-router-dom';
+import CountdownBar from '@/components/CountdownBar';
+import HexBadge from '@/components/HexBadge';
+import Scoreboard from '@/components/Scoreboard';
+import { useAuth } from '@/hooks/AuthContext';
+import { useLoader } from '@/hooks/useLoader';
+import { getBoard } from '@/lib/mockDb';
+import { getStandings } from '@/lib/standings';
+import { toDateString } from '@/lib/dates';
+import { daysLeftLabel } from '@/lib/format';
+import { isBoardEnded } from '@/lib/stats';
+import styles from './BoardDetail.module.css';
 
-// Placeholder route — built in roadmap task M1-3.
 export default function BoardDetail() {
+  const { boardId = '' } = useParams();
+  const { user } = useAuth();
+  const { data, error } = useLoader(async () => {
+    const board = await getBoard(boardId);
+    return { board, standings: await getStandings(board) };
+  }, boardId);
+
+  const today = toDateString();
+
+  if (error) {
+    return (
+      <section className={styles.container}>
+        <Link to="/boards" className={styles.back}>
+          ← Boards
+        </Link>
+        <p className={styles.notFound}>{error}</p>
+      </section>
+    );
+  }
+
+  if (!data) return null;
+
+  const { board, standings } = data;
+  const ended = isBoardEnded(board, today);
+  const loggedToday = standings.filter((s) => s.logged_today).length;
+
   return (
-    <section>
-      <Header titleSectionOne="THE" titleSectionTwo="BOARD" subtitle="Who's on top" />
+    <section className={styles.container}>
+      <Link to="/boards" className={styles.back}>
+        ← Boards
+      </Link>
+
+      <header className={styles.header}>
+        <HexBadge icon={board.icon} size="lg" />
+        <div>
+          <h1 className={styles.title}>{board.name}</h1>
+          <p className={styles.meta}>
+            {board.member_count} {board.member_count === 1 ? 'member' : 'members'} ·{' '}
+            {daysLeftLabel(board, today)}
+          </p>
+        </div>
+      </header>
+
+      {board.ends_at && !ended && <CountdownBar endsAt={board.ends_at} />}
+      {ended && <p className={styles.ended}>This board has ended. Final standings below.</p>}
+
+      {!ended && (
+        <p className={styles.todayLine}>
+          <strong>{loggedToday}</strong> of {standings.length} logged today
+        </p>
+      )}
+
+      <Scoreboard standings={standings} currentUserId={user?.id} today={today} />
     </section>
   );
 }
