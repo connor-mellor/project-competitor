@@ -95,7 +95,7 @@ export function labelled<T extends HTMLElement = HTMLInputElement>(
   label: string
 ): T {
   const l = byText<HTMLLabelElement>(container, 'label', label);
-  const el = container.querySelector<T>(`#${CSS.escape(l.htmlFor)}`);
+  const el = container.ownerDocument.getElementById(l.htmlFor) as T | null;
   if (!el) throw new Error(`No control for label ${label}`);
   return el;
 }

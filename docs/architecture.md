@@ -51,6 +51,7 @@ match `data-model.md` one-to-one, with Row Level Security enforcing the same mem
 | `/`                | Redirects to `/today`                                   |
 | `/today`           | Log today + quick view of my boards' standings          |
 | `/boards`          | My boards list, create board, join by code              |
+| `/boards/new`      | Create board form                                       |
 | `/boards/:boardId` | Board detail: ranking, today's activity, invite, manage |
 | `/join/:code`      | Join a board via invite link                            |
 | `/stats`           | Personal stats; `?board=<id>` filters to one board      |
