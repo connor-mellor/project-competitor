@@ -68,7 +68,7 @@ UI verified by jsdom page tests only; no browser was connected for a visual chec
 | ID   | Task                        | Status | Deps       |
 | ---- | --------------------------- | ------ | ---------- |
 | M2-1 | Today page: log form        | done   | M0-4, M0-5 |
-| M2-2 | Edit/delete today's log     | todo   | M2-1       |
+| M2-2 | Edit/delete today's log     | done   | M2-1       |
 | M2-3 | Today page: boards snapshot | todo   | M2-1, M1-3 |
 
 **M2-1**: one primary _Log today_ action that opens the activity picker (icon grid), the

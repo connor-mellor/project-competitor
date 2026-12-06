@@ -64,3 +64,38 @@ describe('Today page: logging', () => {
     expect(c.querySelector('form')).toBeNull();
   });
 });
+
+describe("Today page: editing today's log", () => {
+  beforeEach(async () => {
+    await auth.signIn('sam@example.com', 'x'); // seed: Sam has logged today
+  });
+
+  it('shows the existing log with edit and delete', async () => {
+    const c = await renderApp('/today');
+    expect(text(c.querySelector('h1'))).toBe('Done for today');
+    expect(byText(c, 'button', 'Edit')).toBeTruthy();
+    expect(byText(c, 'button', 'Delete')).toBeTruthy();
+  });
+
+  it('edits the log with the form prefilled', async () => {
+    const before = (await getTodayLog())!;
+    const c = await renderApp('/today');
+    await click(byText(c, 'button', 'Edit'));
+    expect(radio(c, before.activity).checked).toBe(true);
+    await click(radio(c, 'yoga'));
+    await type(labelled(c, 'Note (optional)'), 'Stretch day');
+    await click(byText(c, 'button', 'Save changes'));
+    const after = (await getTodayLog())!;
+    expect(after).toMatchObject({ id: before.id, activity: 'yoga', note: 'Stretch day' });
+    expect(text(c.querySelector('[aria-label="Today\'s log"]'))).toMatch(/Yoga.*“Stretch day”/);
+  });
+
+  it('deletes the log after confirming', async () => {
+    const c = await renderApp('/today');
+    await click(byText(c, 'button', 'Delete'));
+    expect(await getTodayLog()).not.toBeNull();
+    await click(byText(c, 'button', 'Confirm delete'));
+    expect(await getTodayLog()).toBeNull();
+    expect(text(c.querySelector('h1'))).toBe('Did you train today?');
+  });
+});

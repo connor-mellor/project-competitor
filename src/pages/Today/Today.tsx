@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import Button from '@/components/Button';
+import ConfirmButton from '@/components/ConfirmButton';
 import LogForm from '@/components/LogForm';
 import LoggedCard from '@/components/LoggedCard';
 import { useLoader } from '@/hooks/useLoader';
-import { getTodayLog, listLogs } from '@/lib/mockDb';
+import { deleteTodayLog, getTodayLog, listLogs } from '@/lib/mockDb';
 import { parseDate, toDateString } from '@/lib/dates';
 import { currentStreak } from '@/lib/stats';
 import styles from './Today.module.css';
@@ -52,7 +53,27 @@ export default function Today() {
           }}
         />
       ) : todayLog ? (
-        <LoggedCard log={todayLog} stamp={justLogged} />
+        <LoggedCard
+          log={todayLog}
+          stamp={justLogged}
+          actions={
+            <>
+              <Button variant="ghost" onClick={() => setFormOpen(true)}>
+                Edit
+              </Button>
+              <ConfirmButton
+                confirmLabel="Confirm delete"
+                onConfirm={async () => {
+                  await deleteTodayLog();
+                  setJustLogged(false);
+                  reload();
+                }}
+              >
+                Delete
+              </ConfirmButton>
+            </>
+          }
+        />
       ) : (
         <Button
           variant="primary"
