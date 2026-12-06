@@ -84,10 +84,12 @@ browser connected); check the stamp animation and activity grid by eye.
 | ---- | ----------------------------- | ------ | ---- |
 | M3-1 | Stats page: overall           | done   | M0-4 |
 | M3-2 | Stats page: board filter      | done   | M3-1 |
-| M3-3 | Profile: name, icon, sign out | todo   | M0-4 |
+| M3-3 | Profile: name, icon, sign out | done   | M0-4 |
 
 **M3-1**: stat tiles, a 12-week heatmap, the activity breakdown and recent logs, per
 `data-model.md`. **M3-2**: a board selector synced to `?board=`, with my rank on that board.
+_Note:_ Profile also has a "Reset demo data" action (`resetMockDb`) while data is browser-only.
+M3 verified by jsdom page tests only; check heatmap sizing at 375px by eye.
 
 ## M4: Polish
 
