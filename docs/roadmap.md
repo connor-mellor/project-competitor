@@ -45,7 +45,7 @@ of M0-3/M0-5 not done yet: no browser tool was connected in this session.
 
 | ID   | Task                                        | Status | Deps       |
 | ---- | ------------------------------------------- | ------ | ---------- |
-| M1-1 | Boards list page                            | todo   | M0-4, M0-5 |
+| M1-1 | Boards list page                            | done   | M0-4, M0-5 |
 | M1-2 | Create board form                           | todo   | M1-1       |
 | M1-3 | Board detail: scoreboard                    | todo   | M1-1       |
 | M1-4 | Invite code/link and join flow              | todo   | M1-3       |

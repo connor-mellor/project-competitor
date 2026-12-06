@@ -1,10 +1,8 @@
 import type { ButtonHTMLAttributes } from 'react';
-import styles from './Button.module.css';
-
-type Variant = 'primary' | 'secondary' | 'ghost' | 'danger';
+import { buttonClassName, type ButtonVariant } from './buttonClassName';
 
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
-  variant?: Variant;
+  variant?: ButtonVariant;
   block?: boolean;
 };
 
@@ -15,8 +13,5 @@ export default function Button({
   type = 'button',
   ...rest
 }: ButtonProps) {
-  const classes = [styles.button, styles[variant], block ? styles.block : '', className ?? '']
-    .filter(Boolean)
-    .join(' ');
-  return <button type={type} className={classes} {...rest} />;
+  return <button type={type} className={buttonClassName(variant, block, className)} {...rest} />;
 }

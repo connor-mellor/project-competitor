@@ -15,6 +15,7 @@
   color: var(--text);
   box-shadow: var(--shadow-hard);
   cursor: pointer;
+  text-decoration: none;
   transition:
     transform 0.05s ease,
     box-shadow 0.05s ease;

@@ -1,0 +1,44 @@
+.outer {
+  --hex: polygon(25% 3%, 75% 3%, 100% 50%, 75% 97%, 25% 97%, 0% 50%);
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: var(--surface-border);
+  clip-path: var(--hex);
+}
+
+.inner {
+  display: grid;
+  place-items: center;
+  width: calc(100% - 4px);
+  height: calc(100% - 4px);
+  background: var(--surface);
+  clip-path: var(--hex);
+  line-height: 1;
+}
+
+.sm {
+  width: 32px;
+  height: 28px;
+  font-size: var(--text-sm);
+}
+
+.md {
+  width: 44px;
+  height: 38px;
+  font-size: var(--text-lg);
+}
+
+.lg {
+  width: 72px;
+  height: 62px;
+  font-size: var(--text-xl);
+}
+
+.active {
+  background: var(--accent);
+}
+
+.active .inner {
+  background: var(--accent);
+}
