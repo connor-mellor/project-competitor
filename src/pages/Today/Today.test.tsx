@@ -99,3 +99,42 @@ describe("Today page: editing today's log", () => {
     expect(text(c.querySelector('h1'))).toBe('Did you train today?');
   });
 });
+
+describe('Today page: boards snapshot', () => {
+  beforeEach(async () => {
+    await auth.signIn('alex@example.com', 'x');
+  });
+
+  function snapshot(c: HTMLElement, name: string) {
+    return [...c.querySelectorAll('[aria-labelledby="today-boards"] li')].find((li) =>
+      text(li).includes(name)
+    );
+  }
+
+  it('lists my active boards with my rank and who still has to log', async () => {
+    const c = await renderApp('/today');
+    const office = snapshot(c, 'Office Lifters');
+    expect(office?.querySelector('a')?.getAttribute('href')).toBe('/boards/board-office');
+    expect(text(office)).toMatch(/1 of 3 logged today/);
+    expect(text(office)).toMatch(/Still to log: (You, Jordan|Jordan, You)/);
+    expect(text(office)).toMatch(/1st$/);
+  });
+
+  it('updates after logging', async () => {
+    const c = await renderApp('/today');
+    await click(byText(c, 'button', 'Log today'));
+    await click(radio(c, 'gym'));
+    await submit(c.querySelector('form')!);
+    expect(text(snapshot(c, 'Office Lifters'))).toMatch(
+      /2 of 3 logged today.*Still to log: Jordan/
+    );
+    expect(text(snapshot(c, 'Housemates'))).toMatch(/Everyone's logged today/);
+  });
+
+  it('nudges me to start or join a board when I have none', async () => {
+    await auth.signUp('newbie@example.com', 'secret1');
+    const c = await renderApp('/today');
+    expect(c.textContent).toMatch(/No active boards/);
+    expect(c.querySelector('[aria-labelledby="today-boards"] a[href="/boards"]')).not.toBeNull();
+  });
+});

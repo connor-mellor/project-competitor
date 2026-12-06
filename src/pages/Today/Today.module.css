@@ -41,3 +41,35 @@
   font-family: var(--font-display);
   font-size: var(--text-xl);
 }
+
+.boards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.boardsTitle {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.boardList {
+  list-style: none;
+  border-top: var(--border-width) solid var(--surface-border);
+  border-bottom: var(--border-width) solid var(--surface-border);
+}
+
+.boardList li + li {
+  border-top: 1px dashed var(--line-muted);
+}
+
+.noBoards {
+  color: var(--text-muted);
+}
+
+.noBoards a {
+  color: var(--accent);
+}

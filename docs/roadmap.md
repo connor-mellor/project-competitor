@@ -69,12 +69,14 @@ UI verified by jsdom page tests only; no browser was connected for a visual chec
 | ---- | --------------------------- | ------ | ---------- |
 | M2-1 | Today page: log form        | done   | M0-4, M0-5 |
 | M2-2 | Edit/delete today's log     | done   | M2-1       |
-| M2-3 | Today page: boards snapshot | todo   | M2-1, M1-3 |
+| M2-3 | Today page: boards snapshot | done   | M2-1, M1-3 |
 
 **M2-1**: one primary _Log today_ action that opens the activity picker (icon grid), the
 optional duration and the optional note (counter showing 280). Confirm with a "stamp" animation.
 **M2-2**: once logged, the page shows the log with edit and delete. **M2-3**: below the log,
 each of my boards with my rank and who hasn't logged today.
+_Note:_ ended boards are left out of the snapshot. M2 was verified by jsdom page tests only (no
+browser connected); check the stamp animation and activity grid by eye.
 
 ## M3: Stats and profile
 
