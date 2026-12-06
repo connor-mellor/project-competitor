@@ -8,7 +8,7 @@ See `workflow.md` for how to pick a task and what "done" means.
 | ID   | Task                                    | Status | Deps |
 | ---- | --------------------------------------- | ------ | ---- |
 | M0-1 | Context docs (`CLAUDE.md`, `docs/`)     | done   | –    |
-| M0-2 | Add Vitest + `npm test`                 | todo   | –    |
+| M0-2 | Add Vitest + `npm test`                 | done   | –    |
 | M0-3 | Remove themes; retro tokens and base UI | todo   | –    |
 | M0-4 | New mock data model and `mockDb` API    | todo   | M0-2 |
 | M0-5 | Route and nav restructure               | todo   | M0-3 |

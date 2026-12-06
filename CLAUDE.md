@@ -14,10 +14,10 @@ Currently a **frontend-only MVP**. Data comes from JSON files plus localStorage 
 npm run dev      # Vite dev server
 npm run build    # tsc -b && vite build — must pass before any commit
 npm run lint     # ESLint — must pass before any commit
+npm test         # Vitest (jsdom), runs once — must pass before any commit
 npx prettier --write <files>   # format files you touched
 ```
 
-There is no test runner yet (see roadmap task M0-2).
 
 ## Where things are
 
