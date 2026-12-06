@@ -1,4 +1,5 @@
-import { Link, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
+import BoardSettings from '@/components/BoardSettings';
 import CountdownBar from '@/components/CountdownBar';
 import HexBadge from '@/components/HexBadge';
 import InvitePanel from '@/components/InvitePanel';
@@ -15,7 +16,8 @@ import styles from './BoardDetail.module.css';
 export default function BoardDetail() {
   const { boardId = '' } = useParams();
   const { user } = useAuth();
-  const { data, error } = useLoader(async () => {
+  const navigate = useNavigate();
+  const { data, error, reload } = useLoader(async () => {
     const board = await getBoard(boardId);
     return { board, standings: await getStandings(board) };
   }, boardId);
@@ -68,6 +70,17 @@ export default function BoardDetail() {
       <Scoreboard standings={standings} currentUserId={user?.id} today={today} />
 
       {!ended && <InvitePanel code={board.invite_code} />}
+
+      {user && (
+        <BoardSettings
+          key={board.id}
+          board={board}
+          members={standings.map((s) => s.user)}
+          currentUserId={user.id}
+          onChanged={reload}
+          onGone={() => navigate('/boards', { replace: true })}
+        />
+      )}
     </section>
   );
 }

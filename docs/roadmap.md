@@ -49,7 +49,7 @@ of M0-3/M0-5 not done yet: no browser tool was connected in this session.
 | M1-2 | Create board form                           | done   | M1-1       |
 | M1-3 | Board detail: scoreboard                    | done   | M1-1       |
 | M1-4 | Invite code/link and join flow              | done   | M1-3       |
-| M1-5 | Board management (owner and member actions) | todo   | M1-3       |
+| M1-5 | Board management (owner and member actions) | done   | M1-3       |
 
 **M1-1**: `/boards` lists my boards with name, icon, my rank, member count and days left.
 Empty state with create/join actions. **M1-2**: name, icon and optional end date; redirects
@@ -60,6 +60,8 @@ member's latest activity and note, the current user highlighted, and a countdown
 login). **M1-5**: owner can rename, change the end date, regenerate the code, remove members
 and delete the board; a member can leave.
 _AC (all):_ the rules in `data-model.md` hold, and errors show inline.
+_Note:_ destructive actions use an inline two-step `ConfirmButton`, not `window.confirm`.
+UI verified by jsdom page tests only; no browser was connected for a visual check of M1.
 
 ## M2: Logging
 
