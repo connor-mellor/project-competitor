@@ -4,6 +4,7 @@ import {
   bestStreak,
   currentStreak,
   daysLogged,
+  heatmapWeeks,
   rankMembers,
   summarize,
 } from './stats';
@@ -125,5 +126,21 @@ describe('summarize', () => {
       this_week: 3,
       this_month: 2,
     });
+  });
+});
+
+describe('heatmapWeeks', () => {
+  it('builds Monday-first weeks ending with the current week', () => {
+    const weeks = heatmapWeeks([log('a', '2026-12-01'), log('a', '2026-11-16')], TODAY, 3);
+    expect(weeks).toHaveLength(3);
+    expect(weeks.map((w) => w[0].date)).toEqual(['2026-11-16', '2026-11-23', '2026-11-30']);
+    expect(weeks[2][6]).toEqual({ date: '2026-12-06', logged: false, future: false }); // Sunday = today
+    expect(weeks[0][0].logged).toBe(true);
+    expect(weeks[2][1].logged).toBe(true);
+  });
+
+  it('marks days after today as future', () => {
+    const weeks = heatmapWeeks([], '2026-12-02', 1); // Wednesday
+    expect(weeks[0].map((d) => d.future)).toEqual([false, false, false, true, true, true, true]);
   });
 });

@@ -130,3 +130,25 @@ export function summarize(logs: Log[], today: DateString): StatsSummary {
     this_month: daysLogged(logs, startOfMonth(today), today),
   };
 }
+
+export interface HeatmapDay {
+  date: DateString;
+  logged: boolean;
+  /** After today — rendered empty and not interactive. */
+  future: boolean;
+}
+
+/**
+ * Calendar grid for the last `weeks` weeks: one array per week (Mon→Sun), oldest first,
+ * the last week being the one that contains today.
+ */
+export function heatmapWeeks(logs: Log[], today: DateString, weeks = 12): HeatmapDay[][] {
+  const logged = new Set(logs.map((l) => l.date));
+  const firstMonday = addDays(startOfWeek(today), -7 * (weeks - 1));
+  return Array.from({ length: weeks }, (_, w) =>
+    Array.from({ length: 7 }, (_, d) => {
+      const date = addDays(firstMonday, w * 7 + d);
+      return { date, logged: logged.has(date), future: date > today };
+    })
+  );
+}

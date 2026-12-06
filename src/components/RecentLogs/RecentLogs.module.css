@@ -1,0 +1,39 @@
+.list {
+  list-style: none;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 11ch 1fr;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+}
+
+.row + .row {
+  border-top: 1px dashed var(--line-muted);
+}
+
+.when {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.what {
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.min {
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.note {
+  display: block;
+  font-weight: 400;
+  font-style: italic;
+  text-transform: none;
+  overflow-wrap: anywhere;
+}
