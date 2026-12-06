@@ -83,7 +83,7 @@ browser connected); check the stamp animation and activity grid by eye.
 | ID   | Task                          | Status | Deps |
 | ---- | ----------------------------- | ------ | ---- |
 | M3-1 | Stats page: overall           | done   | M0-4 |
-| M3-2 | Stats page: board filter      | todo   | M3-1 |
+| M3-2 | Stats page: board filter      | done   | M3-1 |
 | M3-3 | Profile: name, icon, sign out | todo   | M0-4 |
 
 **M3-1**: stat tiles, a 12-week heatmap, the activity breakdown and recent logs, per

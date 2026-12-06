@@ -2,7 +2,8 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { auth, listLogs } from '@/lib/mockDb';
 import { toDateString } from '@/lib/dates';
 import { summarize } from '@/lib/stats';
-import { renderApp, text } from '@/test/render';
+import { act } from 'react';
+import { flush, renderApp, text } from '@/test/render';
 
 function tile(c: HTMLElement, label: string) {
   const el = [...c.querySelectorAll('div')].find(
@@ -40,5 +41,46 @@ describe('Stats page (overall)', () => {
     const c = await renderApp('/stats');
     expect(tile(c, 'Total days')).toBe('0');
     expect(c.textContent).toMatch(/No logs yet/);
+  });
+});
+
+describe('Stats page (board filter)', () => {
+  beforeEach(async () => {
+    await auth.signIn('alex@example.com', 'x');
+  });
+
+  async function change(select: HTMLSelectElement, value: string) {
+    await act(async () => {
+      select.value = value;
+      select.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    await flush();
+  }
+
+  it('filters to a board from ?board= and shows my rank there', async () => {
+    const c = await renderApp('/stats?board=board-office');
+    expect((c.querySelector('#stats-board') as HTMLSelectElement).value).toBe('board-office');
+    expect(tile(c, 'Board rank')).toBe('1st');
+    expect(c.textContent).toMatch(/of 3/);
+    const board = (await listLogs({ boardId: 'board-office', userId: 'user-alex' })).length;
+    expect(tile(c, 'Days on board')).toBe(String(board));
+  });
+
+  it('switches between boards and overall with the selector', async () => {
+    const c = await renderApp('/stats');
+    const select = c.querySelector('#stats-board') as HTMLSelectElement;
+    const overall = tile(c, 'Total days');
+    await change(select, 'board-house');
+    expect(tile(c, 'Board rank')).toMatch(/\d+(st|nd|rd|th)/);
+    expect(Number(tile(c, 'Days on board'))).toBeLessThanOrEqual(Number(overall));
+    await change(select, '');
+    expect(tile(c, 'Total days')).toBe(overall);
+    expect(c.textContent).not.toMatch(/Board rank/);
+  });
+
+  it("falls back to overall for a board I'm not on", async () => {
+    const c = await renderApp('/stats?board=board-nope');
+    expect(text(c.querySelector('[role="alert"]'))).toMatch(/isn't one of yours/);
+    expect(tile(c, 'Total days')).not.toBe('');
   });
 });
