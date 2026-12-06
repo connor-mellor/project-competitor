@@ -1,9 +1,8 @@
-'use client';
-
+import type { ReactNode } from 'react';
+import { NavLink } from 'react-router-dom';
+import { BarChart3, CalendarCheck, Menu, User, Users, X } from 'lucide-react';
+import GymboardLogo from '@/assets/images/gymster-dark.png';
 import styles from './Navigation.module.css';
-import GymsterLogo from '@/assets/images/gymster-dark.png';
-import { Menu, X, Trophy, LayoutDashboard, Users, Flame, User, Settings } from 'lucide-react';
-import { Link } from 'react-router-dom';
 
 type NavigationProps = {
   open: boolean;
@@ -12,26 +11,41 @@ type NavigationProps = {
 
 type NavItem = {
   to: string;
-  icon: React.ReactNode;
+  icon: ReactNode;
   label: string;
 };
 
+const mainItems: NavItem[] = [
+  { to: '/today', icon: <CalendarCheck />, label: 'Today' },
+  { to: '/boards', icon: <Users />, label: 'Boards' },
+  { to: '/stats', icon: <BarChart3 />, label: 'Stats' },
+];
+
+const bottomItems: NavItem[] = [{ to: '/profile', icon: <User />, label: 'Profile' }];
+
 export default function Navigation({ open, setOpen }: NavigationProps) {
-  const navItems: NavItem[] = [
-    { to: '/dashboard', icon: <LayoutDashboard />, label: 'Dashboard' },
-    { to: '/boards', icon: <Users />, label: 'My Boards' },
-    { to: '/rankings', icon: <Trophy />, label: 'Rankings' },
-    { to: '/challenges', icon: <Flame />, label: 'Challenges' },
-    { to: '/profile', icon: <User />, label: 'Profile' },
-    { to: '/settings', icon: <Settings />, label: 'Settings' },
-  ];
+  const closeOnMobile = () => {
+    if (window.matchMedia('(max-width: 768px)').matches) setOpen(false);
+  };
+
+  const renderLink = (item: NavItem) => (
+    <NavLink
+      key={item.to}
+      to={item.to}
+      onClick={closeOnMobile}
+      className={({ isActive }) => `${styles.navLink} ${isActive ? styles.active : ''}`}
+    >
+      {item.icon}
+      {item.label}
+    </NavLink>
+  );
 
   return (
-    <nav className={`${styles.navigation} ${open ? styles.open : ''}`}>
+    <nav className={`${styles.navigation} ${open ? styles.open : ''}`} aria-label="Main">
       <button
         className={styles.menuTab}
         onClick={() => setOpen(!open)}
-        aria-label="Toggle navigation"
+        aria-label={open ? 'Close navigation' : 'Open navigation'}
         aria-expanded={open}
       >
         {open ? <X /> : <Menu />}
@@ -39,24 +53,10 @@ export default function Navigation({ open, setOpen }: NavigationProps) {
 
       <div className={styles.scrollArea}>
         <div className={styles.imageContainer}>
-          <img src={GymsterLogo} alt="Gymster" />
+          <img src={GymboardLogo} alt="Gymboard" />
         </div>
-        <div className={styles.navLinks}>
-          {navItems.slice(0, 4).map((item) => (
-            <Link className={styles.navLink} to={item.to} key={item.label}>
-              {item.icon}
-              {item.label}
-            </Link>
-          ))}
-        </div>
-        <div className={styles.bottomLinks}>
-          {navItems.slice(-2).map((item) => (
-            <Link className={styles.navLink} to={item.to} key={item.label}>
-              {item.icon}
-              {item.label}
-            </Link>
-          ))}
-        </div>
+        <div className={styles.navLinks}>{mainItems.map(renderLink)}</div>
+        <div className={styles.bottomLinks}>{bottomItems.map(renderLink)}</div>
       </div>
     </nav>
   );

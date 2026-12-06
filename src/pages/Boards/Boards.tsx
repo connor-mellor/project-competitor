@@ -2,10 +2,10 @@ import { useEffect, useState } from 'react';
 import Header from '@/components/Header';
 import { listMyBoards } from '@/lib/mockDb';
 import type { BoardSummary } from '@/lib/types';
-import styles from './MyBoards.module.css';
+import styles from './Boards.module.css';
 
 // Interim list — the full boards page is roadmap task M1-1.
-export default function MyBoards() {
+export default function Boards() {
   const [boards, setBoards] = useState<BoardSummary[] | null>(null);
 
   useEffect(() => {
@@ -19,7 +19,7 @@ export default function MyBoards() {
   }, []);
 
   return (
-    <section className={styles.myBoardsContainer}>
+    <section className={styles.container}>
       <Header titleSectionOne="MY" titleSectionTwo="BOARDS" subtitle="Who's putting in the work" />
       <ul className={styles.list}>
         {boards?.map((b) => (

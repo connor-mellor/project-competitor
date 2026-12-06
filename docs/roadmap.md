@@ -11,7 +11,7 @@ See `workflow.md` for how to pick a task and what "done" means.
 | M0-2 | Add Vitest + `npm test`                 | done   | –    |
 | M0-3 | Remove themes; retro tokens and base UI | done   | –    |
 | M0-4 | New mock data model and `mockDb` API    | done   | M0-2 |
-| M0-5 | Route and nav restructure               | todo   | M0-3 |
+| M0-5 | Route and nav restructure               | done   | M0-3 |
 
 **M0-2**: Add Vitest (jsdom env) with an `npm test` script that runs once (no watch mode).
 Add one sample test. _AC:_ `npm test` exits 0. CI-friendly.
@@ -37,6 +37,9 @@ list until M1-1.
 
 **M0-5**: Routes per `architecture.md`. Nav: Today, Boards, Stats, Profile. Remove or hide
 Dashboard, Rankings, Challenges and Settings. _AC:_ every nav link resolves; `/` → `/today`.
+_Note:_ removed those four pages; `/today`, `/stats`, `/boards/:id` and `/join/:code` are
+placeholders for M2-1, M3-1, M1-3 and M1-4. `App.test.tsx` smoke-tests every route. Visual check
+of M0-3/M0-5 not done yet: no browser tool was connected in this session.
 
 ## M1: Boards
 

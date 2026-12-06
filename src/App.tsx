@@ -4,7 +4,7 @@ import './App.css';
 
 import Navigation from './components/Navigation';
 import RequireAuth from './components/RequireAuth';
-import { Challenges, Rankings, Dashboard, MyBoards, Settings, Profile } from './pages';
+import { Today, Boards, BoardDetail, Join, Stats, Profile } from './pages';
 
 function App() {
   const [navOpen, setNavOpen] = useState(false);
@@ -17,13 +17,14 @@ function App() {
 
         <main className="content">
           <Routes>
-            <Route path="/" element={<Navigate to="/dashboard" replace />} />
-            <Route path="/dashboard" element={<Dashboard />} />
-            <Route path="/boards" element={<MyBoards />} />
-            <Route path="/rankings" element={<Rankings />} />
-            <Route path="/challenges" element={<Challenges />} />
+            <Route path="/" element={<Navigate to="/today" replace />} />
+            <Route path="/today" element={<Today />} />
+            <Route path="/boards" element={<Boards />} />
+            <Route path="/boards/:boardId" element={<BoardDetail />} />
+            <Route path="/join/:code" element={<Join />} />
+            <Route path="/stats" element={<Stats />} />
             <Route path="/profile" element={<Profile />} />
-            <Route path="/settings" element={<Settings />} />
+            <Route path="*" element={<Navigate to="/today" replace />} />
           </Routes>
         </main>
       </div>

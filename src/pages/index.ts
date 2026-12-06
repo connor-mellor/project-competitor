@@ -1,8 +1,6 @@
-import Challenges from './Challenges';
-import Rankings from './Rankings';
-import Dashboard from './Dashboard';
-import MyBoards from './MyBoards';
-import Settings from './Settings';
-import Profile from './Profile';
-
-export { Challenges, Rankings, Dashboard, MyBoards, Profile, Settings };
+export { default as Today } from './Today';
+export { default as Boards } from './Boards';
+export { default as BoardDetail } from './BoardDetail';
+export { default as Join } from './Join';
+export { default as Stats } from './Stats';
+export { default as Profile } from './Profile';

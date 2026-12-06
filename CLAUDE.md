@@ -20,7 +20,7 @@ npx prettier --write <files>   # format files you touched
 
 ## Where things are
 
-- `src/pages/`: one folder per route (`Page.tsx`, `Page.module.css`, `index.ts`)
+- `src/pages/`: one folder per route (`Page.tsx`, `Page.module.css`, `index.ts`); routes in `src/App.tsx`
 - `src/components/`: shared UI, same folder pattern
 - `src/lib/mockDb.ts`: the **only** data access layer. Components never read JSON or localStorage directly.
 - `src/mocks/*.json`: seed data
