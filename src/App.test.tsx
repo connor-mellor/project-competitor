@@ -14,12 +14,12 @@ describe('App routing', () => {
     });
 
     it.each([
-      ['/', 'LOG TODAY'],
-      ['/today', 'LOG TODAY'],
+      ['/', 'Did you train today?'],
+      ['/today', 'Did you train today?'],
       ['/boards', 'MY BOARDS'],
       ['/stats', 'MY STATS'],
       ['/profile', 'MY PROFILE'],
-      ['/dashboard', 'LOG TODAY'], // removed routes fall back to /today
+      ['/dashboard', 'Did you train today?'], // removed routes fall back to /today
     ])('%s renders %s', async (path, title) => {
       expect(heading(await renderApp(path))).toBe(title);
     });
