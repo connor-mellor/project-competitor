@@ -1,29 +1,18 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import type { Session } from '@supabase/supabase-js';
-import { supabase } from '@/lib/supabaseClient';
+import { auth, getMemberByAuthId, type MockSession } from '@/lib/mockDb';
 import { AuthContext, type AuthContextValue, type Member } from '@/hooks/AuthContext';
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [session, setSession] = useState<Session | null>(null);
+  const [session, setSession] = useState<MockSession | null>(null);
   const [member, setMember] = useState<Member | null>(null);
   const [loading, setLoading] = useState(true);
 
   async function fetchMember(userId: string) {
-    const { data, error } = await supabase
-      .from('members')
-      .select('*')
-      .eq('auth_id', userId)
-      .maybeSingle();
-
-    if (!error) {
-      setMember(data);
-    } else {
-      setMember(null);
-    }
+    setMember(await getMemberByAuthId(userId));
   }
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data: { session } }) => {
+    auth.getSession().then((session) => {
       setSession(session);
       if (session?.user) {
         fetchMember(session.user.id).finally(() => setLoading(false));
@@ -32,9 +21,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
     });
 
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) => {
+    return auth.onAuthStateChange((session) => {
       setSession(session);
       if (session?.user) {
         fetchMember(session.user.id);
@@ -42,28 +29,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setMember(null);
       }
     });
-
-    return () => subscription.unsubscribe();
   }, []);
 
-  async function signUp(email: string, password: string) {
-    const { data, error } = await supabase.auth.signUp({ email, password });
-    if (error) throw error;
-    return data;
+  async function signUp() {
+    return auth.signUp();
   }
 
   async function signIn(email: string, password: string) {
-    const { data, error } = await supabase.auth.signInWithPassword({
-      email,
-      password,
-    });
-    if (error) throw error;
-    return data;
+    return auth.signIn(email, password);
   }
 
   async function signOut() {
-    const { error } = await supabase.auth.signOut();
-    if (error) throw error;
+    await auth.signOut();
   }
 
   const value: AuthContextValue = {

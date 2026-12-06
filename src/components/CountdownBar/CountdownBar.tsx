@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { supabase } from '@/lib/supabaseClient';
+import { getLatestSeason, updateSeasonEnd } from '@/lib/mockDb';
 import { useAuth } from '@/hooks/AuthContext';
 import styles from './CountdownBar.module.css';
 
@@ -55,14 +55,9 @@ export default function CountdownBar() {
     let cancelled = false;
 
     async function fetchSeason() {
-      const { data, error } = await supabase
-        .from('seasons')
-        .select('*')
-        .order('ends_at', { ascending: false })
-        .limit(1)
-        .single();
+      const data = await getLatestSeason();
 
-      if (!cancelled && !error && data) {
+      if (!cancelled && data) {
         setSeason(data);
       }
     }
@@ -99,18 +94,14 @@ export default function CountdownBar() {
     setSaving(true);
     setError(null);
 
-    const { data, error } = await supabase
-      .from('seasons')
-      .update({ ends_at: new Date(editDate).toISOString() })
-      .eq('id', season.id)
-      .select()
-      .single();
-
-    setSaving(false);
-
-    if (error) {
+    let data: Season;
+    try {
+      data = await updateSeasonEnd(season.id, new Date(editDate).toISOString());
+    } catch {
       setError('Could not save — try again');
       return;
+    } finally {
+      setSaving(false);
     }
 
     setSeason(data);

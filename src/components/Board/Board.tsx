@@ -1,5 +1,11 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
-import { supabase } from '@/lib/supabaseClient';
+import {
+  addSession,
+  getLatestSeason,
+  getMembers,
+  getSessions,
+  removeTodaysSession,
+} from '@/lib/mockDb';
 import styles from './Board.module.css';
 import Entry from '@/components/Entry';
 
@@ -24,32 +30,9 @@ export default function Board() {
   }, []);
 
   const fetchBoard = useCallback(async () => {
-    const { data: season } = await supabase
-      .from('seasons')
-      .select('starts_at, ends_at')
-      .order('ends_at', { ascending: false })
-      .limit(1)
-      .maybeSingle();
-
-    const { data: memberRows, error: memberError } = await supabase
-      .from('members')
-      .select('id, name, icon');
-
-    if (memberError || !memberRows) {
-      if (mountedRef.current) setLoading(false);
-      return;
-    }
-
-    let sessionQuery = supabase.from('sessions').select('member_id, logged_at');
-    if (season?.starts_at) sessionQuery = sessionQuery.gte('logged_at', season.starts_at);
-    if (season?.ends_at) sessionQuery = sessionQuery.lte('logged_at', season.ends_at);
-
-    const { data: sessionRows, error: sessionError } = await sessionQuery;
-
-    if (sessionError || !sessionRows) {
-      if (mountedRef.current) setLoading(false);
-      return;
-    }
+    const season = await getLatestSeason();
+    const memberRows = await getMembers();
+    const sessionRows = await getSessions(season?.starts_at, season?.ends_at);
 
     const daysByMember = new Map<number, Set<string>>();
     for (const s of sessionRows) {
@@ -81,29 +64,12 @@ export default function Board() {
   }, [fetchBoard]);
 
   async function handleAdd(memberId: number) {
-    const { error } = await supabase
-      .from('sessions')
-      .insert({ member_id: memberId, logged_at: new Date().toISOString() });
-
-    if (!error) fetchBoard();
+    await addSession(memberId);
+    fetchBoard();
   }
 
   async function handleSubtract(memberId: number) {
-    const todayStart = new Date();
-    todayStart.setHours(0, 0, 0, 0);
-
-    const { data: todaysSessions } = await supabase
-      .from('sessions')
-      .select('id')
-      .eq('member_id', memberId)
-      .gte('logged_at', todayStart.toISOString())
-      .order('logged_at', { ascending: false })
-      .limit(1);
-
-    if (todaysSessions && todaysSessions.length > 0) {
-      await supabase.from('sessions').delete().eq('id', todaysSessions[0].id);
-      fetchBoard();
-    }
+    if (await removeTodaysSession(memberId)) fetchBoard();
   }
 
   if (loading) {

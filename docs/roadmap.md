@@ -1,0 +1,92 @@
+# MVP roadmap
+
+Statuses: `todo` · `in-progress` · `done` · `blocked` · `needs-decision`.
+See `workflow.md` for how to pick a task and what "done" means.
+
+## M0: Foundations
+
+| ID   | Task                                    | Status | Deps |
+| ---- | --------------------------------------- | ------ | ---- |
+| M0-1 | Context docs (`CLAUDE.md`, `docs/`)     | done   | –    |
+| M0-2 | Add Vitest + `npm test`                 | todo   | –    |
+| M0-3 | Remove themes; retro tokens and base UI | todo   | –    |
+| M0-4 | New mock data model and `mockDb` API    | todo   | M0-2 |
+| M0-5 | Route and nav restructure               | todo   | M0-3 |
+
+**M0-2**: Add Vitest (jsdom env) with an `npm test` script that runs once (no watch mode).
+Add one sample test. _AC:_ `npm test` exits 0. CI-friendly.
+
+**M0-3**: Remove the theme system (`src/themes/`, `ThemePicker`, `ThemeProvider`, `useTerm`,
+RuneScape CSS) and hard-code the copy it supplied. Rewrite the tokens in `src/styles/theme.css`
+per `design.md`, and add `Button`, `Input`, `StatTile` and `Panel` components. _AC:_ no theme
+code remains; no raw hex values in new component CSS; existing pages still render.
+
+**M0-4**: Replace the `members`/`seasons`/`sessions` mocks with `users`, `boards`,
+`board_members` and `logs` per `data-model.md` (seed 4 users, 2 boards with overlapping members,
+about 6 weeks of logs). Expose async functions: `listMyBoards`, `getBoard`, `createBoard`,
+`updateBoard`, `deleteBoard`, `joinBoardByCode`, `leaveBoard`, `removeMember`,
+`regenerateInviteCode`, `getBoardMembers`, `getTodayLog`, `upsertTodayLog`, `deleteTodayLog`,
+`listLogs({ userId?, boardId?, from?, to? })`, `updateProfile`. Add pure `src/lib/stats.ts`
+(`daysLogged`, `currentStreak`, `bestStreak`, `rankMembers`, `activityBreakdown`).
+_AC:_ every rule in `data-model.md` is enforced and covered by tests; auth uses `users`.
+
+**M0-5**: Routes per `architecture.md`. Nav: Today, Boards, Stats, Profile. Remove or hide
+Dashboard, Rankings, Challenges and Settings. _AC:_ every nav link resolves; `/` → `/today`.
+
+## M1: Boards
+
+| ID   | Task                                        | Status | Deps       |
+| ---- | ------------------------------------------- | ------ | ---------- |
+| M1-1 | Boards list page                            | todo   | M0-4, M0-5 |
+| M1-2 | Create board form                           | todo   | M1-1       |
+| M1-3 | Board detail: scoreboard                    | todo   | M1-1       |
+| M1-4 | Invite code/link and join flow              | todo   | M1-3       |
+| M1-5 | Board management (owner and member actions) | todo   | M1-3       |
+
+**M1-1**: `/boards` lists my boards with name, icon, my rank, member count and days left.
+Empty state with create/join actions. **M1-2**: name, icon and optional end date; redirects
+to the new board. **M1-3**: ranked scoreboard rows per `design.md`, a logged-today mark, each
+member's latest activity and note, the current user highlighted, and a countdown when
+`ends_at` is set (reuse `CountdownBar`). **M1-4**: show and copy the invite code and
+`/join/:code` link, a join-by-code input on `/boards`, and a `/join/:code` route (works after
+login). **M1-5**: owner can rename, change the end date, regenerate the code, remove members
+and delete the board; a member can leave.
+_AC (all):_ the rules in `data-model.md` hold, and errors show inline.
+
+## M2: Logging
+
+| ID   | Task                        | Status | Deps       |
+| ---- | --------------------------- | ------ | ---------- |
+| M2-1 | Today page: log form        | todo   | M0-4, M0-5 |
+| M2-2 | Edit/delete today's log     | todo   | M2-1       |
+| M2-3 | Today page: boards snapshot | todo   | M2-1, M1-3 |
+
+**M2-1**: one primary _Log today_ action that opens the activity picker (icon grid), the
+optional duration and the optional note (counter showing 280). Confirm with a "stamp" animation.
+**M2-2**: once logged, the page shows the log with edit and delete. **M2-3**: below the log,
+each of my boards with my rank and who hasn't logged today.
+
+## M3: Stats and profile
+
+| ID   | Task                          | Status | Deps |
+| ---- | ----------------------------- | ------ | ---- |
+| M3-1 | Stats page: overall           | todo   | M0-4 |
+| M3-2 | Stats page: board filter      | todo   | M3-1 |
+| M3-3 | Profile: name, icon, sign out | todo   | M0-4 |
+
+**M3-1**: stat tiles, a 12-week heatmap, the activity breakdown and recent logs, per
+`data-model.md`. **M3-2**: a board selector synced to `?board=`, with my rank on that board.
+
+## M4: Polish
+
+| ID   | Task                                                       | Status | Deps       |
+| ---- | ---------------------------------------------------------- | ------ | ---------- |
+| M4-1 | Login/sign-up restyle and mock sign-up                     | todo   | M0-3, M0-4 |
+| M4-2 | Responsive pass (375px → desktop) and a11y pass            | todo   | M1, M2, M3 |
+| M4-3 | Remove dead code (old Board/Entry/seasons, legacy helpers) | todo   | M1, M2, M3 |
+
+## Later (not MVP)
+
+Supabase backend (see `architecture.md`), themes (incl. RuneScape) and light mode, global
+rankings, challenges, XP/levels, badges, reactions, email invites, backfilling yesterday,
+notifications/reminders, PWA install.

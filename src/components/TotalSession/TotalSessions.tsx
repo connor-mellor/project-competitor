@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { supabase } from '@/lib/supabaseClient';
+import { getLatestSeason, getSessions } from '@/lib/mockDb';
 import styles from './TotalSessions.module.css';
 
 type Scope = 'season' | 'week' | 'month' | 'year' | 'all';
@@ -14,14 +14,9 @@ async function getDateRange(scope: Scope): Promise<{ from: string | null; to: st
   }
 
   if (scope === 'season') {
-    const { data, error } = await supabase
-      .from('seasons')
-      .select('starts_at, ends_at')
-      .order('ends_at', { ascending: false })
-      .limit(1)
-      .maybeSingle();
+    const data = await getLatestSeason();
 
-    if (error || !data) {
+    if (!data) {
       return { from: null, to: null };
     }
     return { from: data.starts_at, to: data.ends_at };
@@ -52,15 +47,10 @@ export default function TotalSessions({ scope = 'season' }: TotalSessionsProps) 
     async function fetchTotal() {
       const { from, to } = await getDateRange(scope);
 
-      let query = supabase.from('sessions').select('*', { count: 'exact', head: true });
+      const sessions = await getSessions(from, to);
 
-      if (from) query = query.gte('logged_at', from);
-      if (to) query = query.lte('logged_at', to);
-
-      const { count, error } = await query;
-
-      if (!cancelled && !error) {
-        setTotal(count ?? 0);
+      if (!cancelled) {
+        setTotal(sessions.length);
       }
     }
 

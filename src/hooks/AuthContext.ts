@@ -1,20 +1,20 @@
 import { createContext, useContext } from 'react';
-import type { Session, User } from '@supabase/supabase-js';
+import type { MockSession, MockUser } from '@/lib/mockDb';
 
 export interface Member {
-  id: string;
+  id: number;
   name: string;
   is_admin: boolean;
   days: number;
-  last_logged: Date | null;
-  created_at: Date;
+  last_logged: string | null;
+  created_at: string;
   streak: number;
   pb_streak: number;
 }
 
 export interface AuthContextValue {
-  session: Session | null;
-  user: User | null;
+  session: MockSession | null;
+  user: MockUser | null;
   member: Member | null;
   isLoggedIn: boolean;
   loading: boolean;
