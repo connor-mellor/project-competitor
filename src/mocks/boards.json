@@ -1,0 +1,22 @@
+[
+  {
+    "id": "board-office",
+    "name": "Office Lifters",
+    "icon": "🏢",
+    "owner_id": "user-alex",
+    "invite_code": "PUMP42",
+    "starts_at": "today-42",
+    "ends_at": "today+24",
+    "created_at": "today-42"
+  },
+  {
+    "id": "board-house",
+    "name": "Housemates",
+    "icon": "🏠",
+    "owner_id": "user-sam",
+    "invite_code": "SWEAT7",
+    "starts_at": "today-35",
+    "ends_at": null,
+    "created_at": "today-35"
+  }
+]

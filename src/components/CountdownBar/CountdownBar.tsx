@@ -1,31 +1,25 @@
-import { useState, useEffect } from 'react';
-import { getLatestSeason, updateSeasonEnd } from '@/lib/mockDb';
-import { useAuth } from '@/hooks/AuthContext';
+import { useEffect, useState } from 'react';
+import { parseDate } from '@/lib/dates';
+import type { DateString } from '@/lib/types';
 import styles from './CountdownBar.module.css';
 
-interface Season {
-  id: string;
-  name: string;
-  starts_at: string;
-  ends_at: string;
+interface CountdownBarProps {
+  /** Inclusive last day of the board; the countdown runs to the end of that day. */
+  endsAt: DateString;
+  label?: string;
 }
 
-interface CountdownState {
-  dateDisplay: string;
-  daysLeft: string;
-  daysLabel: string;
-  countdownTime: string;
-}
+function calculateCountdown(endsAt: DateString, now: Date) {
+  const end = parseDate(endsAt);
+  end.setDate(end.getDate() + 1); // inclusive: ends at midnight after the last day
+  const diff = end.getTime() - now.getTime();
 
-function calculateCountdown(endsAt: Date, now: Date): CountdownState {
-  const diff = endsAt.getTime() - now.getTime();
-
-  const dateDisplay = endsAt
+  const dateDisplay = parseDate(endsAt)
     .toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
     .toUpperCase();
 
   if (diff <= 0) {
-    return { dateDisplay, daysLeft: '0', daysLabel: 'Days Left', countdownTime: 'Season ended' };
+    return { dateDisplay, daysLeft: '0', daysLabel: 'Days Left', countdownTime: 'Ended' };
   }
 
   const totalSecs = Math.floor(diff / 1000);
@@ -38,114 +32,31 @@ function calculateCountdown(endsAt: Date, now: Date): CountdownState {
     dateDisplay,
     daysLeft: String(days),
     daysLabel: days === 1 ? 'Day Left' : 'Days Left',
-    countdownTime: `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`,
+    countdownTime: [h, m, s].map((n) => String(n).padStart(2, '0')).join(':'),
   };
 }
 
-export default function CountdownBar() {
-  const { member } = useAuth();
-  const [season, setSeason] = useState<Season | null>(null);
+export default function CountdownBar({ endsAt, label = 'Board ends' }: CountdownBarProps) {
   const [now, setNow] = useState(() => new Date());
-  const [isEditing, setIsEditing] = useState(false);
-  const [editDate, setEditDate] = useState('');
-  const [saving, setSaving] = useState(false);
-  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    let cancelled = false;
-
-    async function fetchSeason() {
-      const data = await getLatestSeason();
-
-      if (!cancelled && data) {
-        setSeason(data);
-      }
-    }
-
-    fetchSeason();
-
-    return () => {
-      cancelled = true;
-    };
+    const interval = setInterval(() => setNow(new Date()), 1000);
+    return () => clearInterval(interval);
   }, []);
 
-  useEffect(() => {
-    if (!season) return;
-
-    const interval = setInterval(() => {
-      setNow(new Date());
-    }, 1000);
-
-    return () => clearInterval(interval);
-  }, [season]);
-
-  const countdown = season ? calculateCountdown(new Date(season.ends_at), now) : null;
-
-  function openEdit() {
-    if (season) {
-      setEditDate(season.ends_at.slice(0, 10));
-    }
-    setError(null);
-    setIsEditing(true);
-  }
-
-  async function saveEdit() {
-    if (!season || !editDate) return;
-    setSaving(true);
-    setError(null);
-
-    let data: Season;
-    try {
-      data = await updateSeasonEnd(season.id, new Date(editDate).toISOString());
-    } catch {
-      setError('Could not save — try again');
-      return;
-    } finally {
-      setSaving(false);
-    }
-
-    setSeason(data);
-    setIsEditing(false);
-  }
-
-  if (!season || !countdown) {
-    return null;
-  }
+  const countdown = calculateCountdown(endsAt, now);
 
   return (
     <div className={styles.countdownBar}>
       <div>
-        <div className={styles.countdownLabel}>{season.name || 'Season Reset'}</div>
-        {isEditing ? (
-          <div className={styles.editRow}>
-            <input
-              type="date"
-              value={editDate}
-              onChange={(e) => setEditDate(e.target.value)}
-              className={styles.editInput}
-            />
-            <button onClick={saveEdit} disabled={saving} className={styles.editSave}>
-              {saving ? 'Saving…' : 'Save'}
-            </button>
-            <button onClick={() => setIsEditing(false)} className={styles.editCancel}>
-              Cancel
-            </button>
-            {error && <span className={styles.editError}>{error}</span>}
-          </div>
-        ) : (
-          <div className={styles.countdownDate}>{countdown.dateDisplay}</div>
-        )}
+        <div className={styles.countdownLabel}>{label}</div>
+        <div className={styles.countdownDate}>{countdown.dateDisplay}</div>
       </div>
       <div className={styles.countdownDays}>
         <div className={styles.daysNumber}>{countdown.daysLeft}</div>
         <div className={styles.daysLabel}>{countdown.daysLabel}</div>
         <div className={styles.countdownTime}>{countdown.countdownTime}</div>
       </div>
-      {member?.is_admin && !isEditing && (
-        <button onClick={openEdit} className={styles.editButton} aria-label="Edit season">
-          ✎
-        </button>
-      )}
     </div>
   );
 }

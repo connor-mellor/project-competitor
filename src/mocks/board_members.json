@@ -1,0 +1,13 @@
+[
+  { "board_id": "board-office", "user_id": "user-alex", "role": "owner", "joined_at": "today-42" },
+  { "board_id": "board-office", "user_id": "user-sam", "role": "member", "joined_at": "today-40" },
+  {
+    "board_id": "board-office",
+    "user_id": "user-jordan",
+    "role": "member",
+    "joined_at": "today-38"
+  },
+  { "board_id": "board-house", "user_id": "user-sam", "role": "owner", "joined_at": "today-35" },
+  { "board_id": "board-house", "user_id": "user-alex", "role": "member", "joined_at": "today-34" },
+  { "board_id": "board-house", "user_id": "user-casey", "role": "member", "joined_at": "today-30" }
+]

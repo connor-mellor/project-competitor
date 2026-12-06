@@ -1,57 +1,40 @@
-import { useEffect, useState, type ReactNode } from 'react';
-import { auth, getMemberByAuthId, type MockSession } from '@/lib/mockDb';
-import { AuthContext, type AuthContextValue, type Member } from '@/hooks/AuthContext';
+import { useCallback, useEffect, useState, type ReactNode } from 'react';
+import { auth, getCurrentUser, type MockSession } from '@/lib/mockDb';
+import type { User } from '@/lib/types';
+import { AuthContext, type AuthContextValue } from '@/hooks/AuthContext';
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<MockSession | null>(null);
-  const [member, setMember] = useState<Member | null>(null);
+  const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
 
-  async function fetchMember(userId: string) {
-    setMember(await getMemberByAuthId(userId));
-  }
+  const refreshUser = useCallback(async () => {
+    setUser(await getCurrentUser());
+  }, []);
 
   useEffect(() => {
-    auth.getSession().then((session) => {
+    auth.getSession().then(async (session) => {
       setSession(session);
-      if (session?.user) {
-        fetchMember(session.user.id).finally(() => setLoading(false));
-      } else {
-        setLoading(false);
-      }
+      if (session) await refreshUser();
+      setLoading(false);
     });
 
     return auth.onAuthStateChange((session) => {
       setSession(session);
-      if (session?.user) {
-        fetchMember(session.user.id);
-      } else {
-        setMember(null);
-      }
+      if (session) refreshUser();
+      else setUser(null);
     });
-  }, []);
-
-  async function signUp() {
-    return auth.signUp();
-  }
-
-  async function signIn(email: string, password: string) {
-    return auth.signIn(email, password);
-  }
-
-  async function signOut() {
-    await auth.signOut();
-  }
+  }, [refreshUser]);
 
   const value: AuthContextValue = {
     session,
-    user: session?.user ?? null,
-    member,
+    user,
     isLoggedIn: !!session,
     loading,
-    signUp,
-    signIn,
-    signOut,
+    signUp: auth.signUp,
+    signIn: auth.signIn,
+    signOut: auth.signOut,
+    refreshUser,
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

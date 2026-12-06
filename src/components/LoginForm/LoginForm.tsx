@@ -31,8 +31,7 @@ export default function LoginForm() {
       if (mode === 'login') {
         await signIn(email, password);
       } else {
-        await signUp(email, password);
-        setInfo('Check your email to confirm your account, then log in.');
+        await signUp(email, password); // mock sign-up signs straight in
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Something went wrong.');

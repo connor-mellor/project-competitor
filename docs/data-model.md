@@ -100,3 +100,11 @@ Each type has a label and an icon in one constant (`src/constants/activities.ts`
 - By board: the user's logs inside that board's period, plus the user's rank on that board.
 - Metrics: total days, current streak, best streak, days this week (Mon–Sun) and this month,
   activity breakdown by type, a calendar heatmap of the last 12 weeks, and the 10 most recent logs with notes.
+
+## Seed data
+
+`src/mocks/*.json` use the table shapes above, except that date and timestamp fields may
+hold relative tokens: `today`, `today-3`, `today+24`. `mockDb` resolves them when it first
+seeds a table, so the demo data (streaks, "logged today") never goes stale. Seed users:
+`alex@`, `sam@`, `jordan@` and `casey@example.com` (any password). Alex owns _Office Lifters_
+(code `PUMP42`), Sam owns _Housemates_ (code `SWEAT7`), and Alex hasn't logged today.

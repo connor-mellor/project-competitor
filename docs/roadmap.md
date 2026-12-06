@@ -10,7 +10,7 @@ See `workflow.md` for how to pick a task and what "done" means.
 | M0-1 | Context docs (`CLAUDE.md`, `docs/`)     | done   | –    |
 | M0-2 | Add Vitest + `npm test`                 | done   | –    |
 | M0-3 | Remove themes; retro tokens and base UI | done   | –    |
-| M0-4 | New mock data model and `mockDb` API    | todo   | M0-2 |
+| M0-4 | New mock data model and `mockDb` API    | done   | M0-2 |
 | M0-5 | Route and nav restructure               | todo   | M0-3 |
 
 **M0-2**: Add Vitest (jsdom env) with an `npm test` script that runs once (no watch mode).
@@ -31,6 +31,9 @@ about 6 weeks of logs). Expose async functions: `listMyBoards`, `getBoard`, `cre
 `listLogs({ userId?, boardId?, from?, to? })`, `updateProfile`. Add pure `src/lib/stats.ts`
 (`daysLogged`, `currentStreak`, `bestStreak`, `rankMembers`, `activityBreakdown`).
 _AC:_ every rule in `data-model.md` is enforced and covered by tests; auth uses `users`.
+_Note:_ seeds use `today±N` tokens (see `data-model.md`). Old `Board`/`Entry`/`TotalSessions`
+were deleted (they relied on seasons); `CountdownBar` now takes `endsAt`. `/boards` is an interim
+list until M1-1.
 
 **M0-5**: Routes per `architecture.md`. Nav: Today, Boards, Stats, Profile. Remove or hide
 Dashboard, Rankings, Challenges and Settings. _AC:_ every nav link resolves; `/` → `/today`.
@@ -81,11 +84,11 @@ each of my boards with my rank and who hasn't logged today.
 
 ## M4: Polish
 
-| ID   | Task                                                       | Status | Deps       |
-| ---- | ---------------------------------------------------------- | ------ | ---------- |
-| M4-1 | Login/sign-up restyle and mock sign-up                     | todo   | M0-3, M0-4 |
-| M4-2 | Responsive pass (375px → desktop) and a11y pass            | todo   | M1, M2, M3 |
-| M4-3 | Remove dead code (old Board/Entry/seasons, legacy helpers) | todo   | M1, M2, M3 |
+| ID   | Task                                                                            | Status | Deps       |
+| ---- | ------------------------------------------------------------------------------- | ------ | ---------- |
+| M4-1 | Login/sign-up restyle and mock sign-up                                          | todo   | M0-3, M0-4 |
+| M4-2 | Responsive pass (375px → desktop) and a11y pass                                 | todo   | M1, M2, M3 |
+| M4-3 | Remove dead code (legacy CSS aliases, helpers/test.ts, emojis, Supabase client) | todo   | M1, M2, M3 |
 
 ## Later (not MVP)
 

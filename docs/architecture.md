@@ -27,7 +27,8 @@ mocks/*.json  seed data
 - Business rules (one log per day, membership checks, owner-only actions) are enforced **here**,
   not in components. Throw an `Error` with a user-readable message when a rule is violated.
 - Derived values (days logged, streaks, rankings) are computed in pure helpers
-  (`src/lib/stats.ts`, to be added) so they can be unit-tested and reused by a real backend.
+  (`src/lib/stats.ts`) so they can be unit-tested and reused by a real backend. Date helpers
+  live in `src/lib/dates.ts`, row types in `src/lib/types.ts`.
 
 ### Moving back to Supabase (later)
 

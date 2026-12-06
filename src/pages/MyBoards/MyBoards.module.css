@@ -4,43 +4,24 @@
   gap: var(--space-5);
 }
 
-.totalSessionsContainer {
+.list {
+  list-style: none;
+  border-top: var(--border-width) solid var(--surface-border);
+}
+
+.row {
   display: flex;
-  align-items: baseline;
-  justify-content: center;
-  gap: var(--space-3);
-}
-
-.totalSessionsContainer p {
-  color: var(--text-muted);
-  font-size: var(--text-xs);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.tabs {
-  display: flex;
-  border: var(--border-width) solid var(--surface-border);
-}
-
-.tabButton {
-  flex: 1;
+  justify-content: space-between;
+  align-items: center;
   min-height: var(--tap);
-  padding: var(--space-2) var(--space-4);
+  padding: var(--space-3) 0;
+  border-bottom: 1px dashed var(--line-muted);
   font-weight: 700;
-  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--text);
-  background: transparent;
-  border: none;
-  cursor: pointer;
+  letter-spacing: 0.04em;
 }
 
-.tabButton + .tabButton {
-  border-left: var(--border-width) solid var(--surface-border);
-}
-
-.tabButton.active {
-  background: var(--surface-border);
-  color: var(--bg);
+.meta {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
 }

@@ -1,0 +1,30 @@
+[
+  {
+    "id": "user-alex",
+    "email": "alex@example.com",
+    "name": "Alex",
+    "icon": "🦍",
+    "created_at": "today-60"
+  },
+  {
+    "id": "user-sam",
+    "email": "sam@example.com",
+    "name": "Sam",
+    "icon": "🏋️",
+    "created_at": "today-60"
+  },
+  {
+    "id": "user-jordan",
+    "email": "jordan@example.com",
+    "name": "Jordan",
+    "icon": "🔥",
+    "created_at": "today-50"
+  },
+  {
+    "id": "user-casey",
+    "email": "casey@example.com",
+    "name": "Casey",
+    "icon": "🚴",
+    "created_at": "today-45"
+  }
+]
