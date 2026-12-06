@@ -48,7 +48,7 @@ of M0-3/M0-5 not done yet: no browser tool was connected in this session.
 | M1-1 | Boards list page                            | done   | M0-4, M0-5 |
 | M1-2 | Create board form                           | done   | M1-1       |
 | M1-3 | Board detail: scoreboard                    | done   | M1-1       |
-| M1-4 | Invite code/link and join flow              | todo   | M1-3       |
+| M1-4 | Invite code/link and join flow              | done   | M1-3       |
 | M1-5 | Board management (owner and member actions) | todo   | M1-3       |
 
 **M1-1**: `/boards` lists my boards with name, icon, my rank, member count and days left.

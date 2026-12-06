@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import Header from '@/components/Header';
 import HexBadge from '@/components/HexBadge';
+import JoinForm from '@/components/JoinForm';
 import { buttonClassName } from '@/components/Button';
 import { useAuth } from '@/hooks/AuthContext';
 import { useLoader } from '@/hooks/useLoader';
@@ -35,6 +36,8 @@ export default function Boards() {
           + New board
         </Link>
       </div>
+
+      <JoinForm />
 
       {error && <p className={styles.error}>{error}</p>}
 

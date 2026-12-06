@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router-dom';
 import CountdownBar from '@/components/CountdownBar';
 import HexBadge from '@/components/HexBadge';
+import InvitePanel from '@/components/InvitePanel';
 import Scoreboard from '@/components/Scoreboard';
 import { useAuth } from '@/hooks/AuthContext';
 import { useLoader } from '@/hooks/useLoader';
@@ -65,6 +66,8 @@ export default function BoardDetail() {
       )}
 
       <Scoreboard standings={standings} currentUserId={user?.id} today={today} />
+
+      {!ended && <InvitePanel code={board.invite_code} />}
     </section>
   );
 }

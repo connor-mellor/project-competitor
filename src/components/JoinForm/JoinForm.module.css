@@ -1,0 +1,10 @@
+.form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  gap: var(--space-3);
+}
+
+.form > button {
+  margin-top: calc(var(--text-xs) * 1.4 + var(--space-1));
+}
