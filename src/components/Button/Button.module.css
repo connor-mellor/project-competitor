@@ -5,25 +5,25 @@
   gap: var(--space-2);
   min-height: var(--tap);
   padding: var(--space-2) var(--space-4);
-  font-weight: 700;
-  font-size: var(--text-md);
-  letter-spacing: 0.08em;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--text-sm);
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   border: var(--border-width) solid var(--surface-border);
   border-radius: var(--radius);
-  background: var(--bg);
+  background: transparent;
   color: var(--text);
-  box-shadow: var(--shadow-hard);
   cursor: pointer;
   text-decoration: none;
   transition:
     transform 0.05s ease,
-    box-shadow 0.05s ease;
+    background-color 0.1s ease,
+    border-color 0.1s ease;
 }
 
 .button:active:not(:disabled) {
-  transform: translate(3px, 3px);
-  box-shadow: none;
+  transform: translate(2px, 2px);
 }
 
 .button:disabled {
@@ -32,30 +32,36 @@
 }
 
 .primary {
-  background: var(--accent);
+  background: var(--text);
   color: var(--accent-contrast);
-  border-color: var(--accent);
-  box-shadow: var(--shadow-hard);
 }
 
-.secondary {
-  background: var(--bg);
+.primary:hover:not(:disabled) {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.secondary:hover:not(:disabled) {
+  background: var(--surface-raised);
 }
 
 .ghost {
   border-color: transparent;
-  background: transparent;
-  box-shadow: none;
 }
 
 .ghost:hover:not(:disabled) {
   color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .danger {
   color: var(--danger);
   border-color: var(--danger);
-  box-shadow: 3px 3px 0 var(--danger);
+}
+
+.danger:hover:not(:disabled) {
+  background: var(--surface);
 }
 
 .block {

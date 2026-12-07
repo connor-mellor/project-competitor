@@ -1,61 +1,77 @@
-# Design: retro, minimal
+# Design: Gym Poster ’86
 
-The reference is the **Gymboard logo** (`src/assets/images/gymster-dark.png` / `-light.png`):
-a monochrome stencil badge with a hexagon frame, thick outlines and a hamster lifting a
-barbell. The UI should feel like an **old gym whiteboard or scoreboard**: high contrast, few
-colours, chunky type, hard edges, nothing glossy.
+The app should feel like a **1980s gym noticeboard**: the standings sheet pinned by the
+squat rack, printed in one ink and one spot colour on newsprint and stamped with the club
+mascot. It's warm, flat, minimal and a bit funny. The **Gymboard gerbil** (`src/assets/images/gymster-dark.png`)
+is the club mascot and appears as a rubber stamp, never as a glossy illustration.
+
+Chosen from three directions on 2026-12-07 (canvas: "Gymboard design directions"). The
+rejected "Hamster Wheel" direction's wheel motif is reserved for XP/levels (see `roadmap.md`, Later).
 
 ## Principles
 
-1. **Monochrome first.** Off-black and off-white do almost all the work. One accent colour is used sparingly for "logged / active / primary action".
-2. **Type is the decoration.** A stencil/athletic display face for headings and numbers, and a condensed sans for everything else. No gradients, glows or glassmorphism.
-3. **Hard edges, thick lines.** Small or zero radius, 2px borders and solid offset shadows instead of blur.
-4. **One primary action per screen.** On `/today` that's _Log today_. Everything else is secondary.
-5. **Dense but calm.** Scoreboard rows, not cards inside cards. Generous whitespace between sections and tight spacing inside them.
-6. **Mobile-first.** Design at 375px wide, then enhance. Tap targets ≥ 44px.
+1. **Two inks on paper.** Ink (`--text`) does almost everything. Varsity red (`--accent`) is the
+   spot colour, kept for rank 1, "logged today", the stamp and the one primary action per screen.
+   No other colours.
+2. **Print, not screen.** Flat fills, 2px ink rules, dashed dividers, square corners. No shadows,
+   gradients, blur or glow. A faint halftone dot texture on the page is the only texture.
+3. **Type is the decoration.** A slab serif (`--font-display`) for titles, ranks and big numbers.
+   A typewriter mono (`--font-body`) for everything else. Ranks are zero-padded (`01`, `02`).
+4. **The gerbil has a voice.** Short, dry, deadpan copy from the mascot ("The gerbil has noted
+   your absence.") in empty states, nudges and confirmations. Never more than one line per screen.
+   Lines live in `src/lib/gerbil.ts`.
+5. **One primary action per screen**: an ink-filled block (e.g. _Log today_).
+6. **Mobile-first.** Design at 375px. Tap targets ≥ 44px. A bottom tab bar on phones and a top
+   bar on wider screens.
 
 ## Tokens (set in `src/styles/theme.css`)
 
-| Token               | Value                             | Use                                                         |
-| ------------------- | --------------------------------- | ----------------------------------------------------------- |
-| `--bg`              | `#151515`                         | Page background (logo background)                           |
-| `--surface`         | `#1e1e1e`                         | Panels, rows                                                |
-| `--surface-border`  | `#e8e8e8`                         | 2px outlines (logo off-white)                               |
-| `--text`            | `#e8e8e8`                         | Body text                                                   |
-| `--text-muted`      | `#959595`                         | Secondary text (≥ 5:1 on all surfaces)                      |
-| `--accent`          | `#f2c230` (scoreboard amber)      | Logged state, primary button, rank 1                        |
-| `--accent-contrast` | `#151515`                         | Text on accent                                              |
-| `--danger`          | `#f06a52`                         | Destructive actions only (≥ 4.9:1 on all surfaces)          |
-| `--radius`          | `2px`                             |                                                             |
-| `--border-width`    | `2px`                             | Outlines: `var(--border-width) solid var(--surface-border)` |
-| `--line-muted`      | `#3a3a3a`                         | Dashed row dividers                                         |
-| `--surface-raised`  | `#262626`                         | Hover/raised surfaces                                       |
-| `--shadow-hard`     | `3px 3px 0 var(--surface-border)` | Raised buttons/panels                                       |
-| `--font-display`    | `'Black Ops One', system-ui`      | Headings, big numbers, rank                                 |
-| `--font-body`       | `'Barlow Condensed', system-ui`   | Everything else                                             |
+| Token               | Value                        | Use                                                             |
+| ------------------- | ---------------------------- | --------------------------------------------------------------- |
+| `--bg`              | `#ece4d4` (newsprint)        | Page background, with the halftone dots                         |
+| `--surface`         | `#f3ecdf` (fresh paper)      | Inputs, cards that need lifting off the page                    |
+| `--surface-raised`  | `#ddd2bd` (worn paper)       | Hover, selected-but-not-primary. **No red text on it** (4.25:1) |
+| `--surface-border`  | `#2a2622` (ink)              | 2px rules and outlines                                          |
+| `--line-muted`      | `#8f8475`                    | Dashed dividers, empty heatmap cells (decorative only)          |
+| `--text`            | `#2a2622` (ink)              | Body text, ink-filled buttons                                   |
+| `--text-muted`      | `#5c544b`                    | Secondary text (≥ 4.9:1 on all surfaces)                        |
+| `--accent`          | `#a63c28` (varsity red)      | Spot colour (≥ 5:1 on paper and surface)                        |
+| `--accent-contrast` | `#f3ecdf`                    | Text on red or on ink                                           |
+| `--danger`          | `#8c2f1f`                    | Destructive actions only (outlined, never filled)               |
+| `--radius`          | `0`                          |                                                                 |
+| `--border-width`    | `2px`                        |                                                                 |
+| `--font-display`    | `'Alfa Slab One', serif`     | Titles, ranks, big numbers                                      |
+| `--font-body`       | `'IBM Plex Mono', monospace` | Everything else                                                 |
 
-Both fonts load from Google Fonts in `index.html`. Don't add more typefaces.
-
-Spacing (`--space-1`…`--space-7`: 4–48px), type sizes (`--text-xs`…`--text-2xl`) and `--tap` (44px)
-are also tokens.
+Both fonts load from Google Fonts in `index.html`. Don't add more typefaces. Spacing
+(`--space-1`…`--space-7`: 4–48px), type sizes (`--text-xs`…`--text-2xl`) and `--tap` (44px) are
+also tokens.
 
 ## Type scale
 
-Display: 40 / 28 / 20px, uppercase, letter-spacing 0.02em. Body: 16px base, 14px small,
-12px labels (uppercase, letter-spacing 0.08em). Use `font-variant-numeric: tabular-nums` for all numbers.
+Display: 40 / 28 / 20px, uppercase, slab. Body: 15px mono, 13px small, 11–12px labels
+(uppercase, letter-spacing 0.12em+). Use `font-variant-numeric: tabular-nums` for numbers.
 
 ## Components (target look)
 
-- **Button**: uppercase body font, 2px border, hard shadow, and on press move it 3px down/right and drop the shadow. Primary = accent fill.
-- **Scoreboard row**: `rank | icon name | today ✓ | days`. Rank and days use the display font. Separate rows with a 1px dashed muted line. The current user's row gets an accent left bar.
-- **Stat tile**: label (12px uppercase muted) above a big display-font number. No icons needed.
-- **Heatmap**: square cells with 2px gaps. Empty = surface, logged = accent. No gradient scale (a binary per day).
-- **Hexagon badge**: an optional frame for board icons and avatars, echoing the logo (`clip-path` hexagon).
-- **Inputs**: 2px border, no radius, and the accent border on focus.
-- **Empty states**: a short uppercase line plus one action. The hamster logo may appear at low opacity.
+- **Page header**: a 2px ink box with a small uppercase kicker, the page title in red slab, and
+  the gerbil stamp (inverted logo, multiplied onto the paper, rotated ~8°) in the top right.
+- **Button**: mono uppercase. Primary is an ink fill with paper text that turns red on hover.
+  Secondary is an ink outline. Ghost is text only. Danger is a `--danger` outline. Pressed
+  state: nudge 2px down/right. No shadows.
+- **Scoreboard row**: `01 | badge | NAME + tags / activity line | days`. Rank and days in slab;
+  rank 1 in red. Dashed ink dividers. The **YOU** tag is outlined and **✓ TODAY** is a red fill.
+- **Stat tile**: label above a big slab number, inside a 2px ink box.
+- **Heatmap**: square cells with 2px gaps. Empty = dashed/outlined, logged = red fill. Binary, no scale.
+- **Badges** (board icons, avatars): the hexagon from the logo, ink outline; red fill = logged today.
+- **Stamp**: the _LOGGED_ confirmation is a red rubber stamp that thumps in. It's the only
+  decorative animation.
+- **Inputs**: fresh-paper fill, 2px ink border, red border on focus.
+- **Tab bar**: four equal ink-ruled cells. The active one is ink-filled with paper text.
 
 ## Don't
 
-- Introduce new colours outside the tokens, or use more than one accent per view.
-- Use blur shadows, gradients, rounded pills (except status dots) or emoji as decoration in headings.
-- Animate anything except button press, log confirmation (a brief stamp/pop) and route fade.
+- Add colours outside the tokens, fill a whole screen with red, or put red text on `--surface-raised`.
+- Use shadows, gradients, rounded corners, pills or emoji as decoration in headings.
+- Let the gerbil say more than one line per screen.
+- Animate anything except the button nudge, the stamp and route fades. Respect reduced motion.

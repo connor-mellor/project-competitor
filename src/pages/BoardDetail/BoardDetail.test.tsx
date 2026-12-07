@@ -14,7 +14,7 @@ describe('Board detail page', () => {
     expect(c.textContent).toMatch(/Days Left/); // countdown bar
     const rows = [...c.querySelectorAll('ol[aria-label="Standings"] > li')];
     expect(rows).toHaveLength(3);
-    expect(text(rows[0])).toMatch(/^1.*Alex/);
+    expect(text(rows[0])).toMatch(/^01.*Alex/);
   });
 
   it('highlights me and marks who logged today', async () => {

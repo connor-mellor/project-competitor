@@ -31,20 +31,20 @@
   display: inline-block;
   aspect-ratio: 1;
   min-width: 10px;
-  background: var(--surface-raised);
+  box-shadow: inset 0 0 0 1px var(--line-muted);
 }
 
 .cell:hover {
-  outline: 1px solid var(--surface-border);
+  box-shadow: inset 0 0 0 2px var(--surface-border);
 }
 
 .logged {
   background: var(--accent);
+  box-shadow: none;
 }
 
 .future {
-  background: transparent;
-  outline: none;
+  box-shadow: none;
 }
 
 .caption {

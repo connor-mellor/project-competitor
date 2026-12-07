@@ -5,8 +5,6 @@
   padding: var(--space-4);
   border: var(--border-width) solid var(--surface-border);
   border-radius: var(--radius);
-  background: var(--surface);
-  box-shadow: var(--shadow-hard);
 }
 
 .header {
@@ -14,8 +12,8 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
-  padding-bottom: var(--space-3);
-  border-bottom: 1px dashed var(--line-muted);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px dashed var(--surface-border);
 }
 
 .title {

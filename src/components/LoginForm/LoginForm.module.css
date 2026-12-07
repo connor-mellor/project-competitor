@@ -22,7 +22,6 @@
   padding: var(--space-5);
   border: var(--border-width) solid var(--surface-border);
   background: var(--surface);
-  box-shadow: var(--shadow-hard);
 }
 
 .title {

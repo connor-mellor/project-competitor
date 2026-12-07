@@ -6,7 +6,6 @@
   padding: var(--space-5) var(--space-4) var(--space-4);
   border: var(--border-width) solid var(--surface-border);
   background: var(--surface);
-  box-shadow: var(--shadow-hard);
   overflow: hidden;
 }
 
@@ -20,8 +19,9 @@
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--accent);
-  border: 3px solid var(--accent);
+  border: 3px double var(--accent);
   transform: rotate(-8deg);
+  opacity: 0.9;
 }
 
 .animate {

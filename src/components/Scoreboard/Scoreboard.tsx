@@ -25,8 +25,11 @@ export default function Scoreboard({ standings, currentUserId, today }: Scoreboa
             className={`${styles.row} ${isMe ? styles.me : ''}`}
             aria-current={isMe ? 'true' : undefined}
           >
-            <span className={`${styles.rank} ${row.rank === 1 ? styles.first : ''}`}>
-              {row.rank}
+            <span
+              className={`${styles.rank} ${row.rank === 1 ? styles.first : ''}`}
+              aria-label={`Rank ${row.rank}`}
+            >
+              {String(row.rank).padStart(2, '0')}
             </span>
             <HexBadge
               icon={row.user.icon}

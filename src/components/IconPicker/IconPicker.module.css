@@ -39,7 +39,7 @@
 }
 
 .selected {
-  border-color: var(--accent);
+  border-color: var(--surface-border);
   background: var(--surface-raised);
 }
 

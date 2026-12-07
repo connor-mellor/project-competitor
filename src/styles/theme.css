@@ -1,23 +1,22 @@
-/* Design tokens — see docs/design.md. Single theme for the MVP. */
+/* Design tokens — "Gym Poster ’86". Spec and contrast notes: docs/design.md. */
 :root {
-  --bg: #151515;
-  --surface: #1e1e1e;
-  --surface-raised: #262626;
-  --surface-border: #e8e8e8;
-  --line-muted: #3a3a3a;
-  --text: #e8e8e8;
-  --text-muted: #959595; /* ≥ 5:1 on every surface (AA) */
-  --accent: #f2c230;
-  --accent-contrast: #151515;
-  --danger: #f06a52; /* ≥ 4.9:1 on every surface (AA) */
+  --bg: #ece4d4; /* newsprint */
+  --surface: #f3ecdf; /* fresh paper */
+  --surface-raised: #ddd2bd; /* worn paper — no red text on it */
+  --surface-border: #2a2622; /* ink */
+  --line-muted: #8f8475; /* decorative dividers only */
+  --text: #2a2622; /* ink */
+  --text-muted: #5c544b; /* ≥ 4.9:1 on every surface */
+  --accent: #a63c28; /* varsity red, ≥ 5:1 on paper/surface */
+  --accent-contrast: #f3ecdf;
+  --danger: #8c2f1f;
 
-  --radius: 2px;
+  --radius: 0;
   --border-width: 2px;
-  --shadow-hard: 3px 3px 0 var(--surface-border);
-  --shadow-hard-accent: 3px 3px 0 var(--accent);
+  --halftone: radial-gradient(rgb(42 38 34 / 0.07) 1px, transparent 1.2px);
 
-  --font-display: 'Black Ops One', system-ui, sans-serif;
-  --font-body: 'Barlow Condensed', system-ui, sans-serif;
+  --font-display: 'Alfa Slab One', Georgia, serif;
+  --font-body: 'IBM Plex Mono', ui-monospace, monospace;
 
   --space-1: 4px;
   --space-2: 8px;
@@ -28,11 +27,12 @@
   --space-7: 48px;
 
   --text-xs: 12px;
-  --text-sm: 14px;
-  --text-md: 16px;
+  --text-sm: 13px;
+  --text-md: 15px;
   --text-lg: 20px;
   --text-xl: 28px;
   --text-2xl: 40px;
 
   --tap: 44px;
+  --tabbar-height: 60px;
 }

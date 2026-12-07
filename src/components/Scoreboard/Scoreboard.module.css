@@ -6,27 +6,25 @@
 
 .row {
   display: grid;
-  grid-template-columns: 2ch auto 1fr auto;
+  grid-template-columns: 2.4ch auto 1fr auto;
   align-items: center;
   gap: var(--space-3);
   padding: var(--space-3) var(--space-2);
-  border-left: 4px solid transparent;
 }
 
 .row + .row {
-  border-top: 1px dashed var(--line-muted);
+  border-top: 1px dashed var(--surface-border);
 }
 
 .me {
-  border-left-color: var(--accent);
   background: var(--surface);
 }
 
 .rank {
   font-family: var(--font-display);
   font-size: var(--text-xl);
+  line-height: 1;
   font-variant-numeric: tabular-nums;
-  text-align: center;
 }
 
 .first {
@@ -45,26 +43,28 @@
   align-items: center;
   flex-wrap: wrap;
   gap: var(--space-2);
-  font-weight: 700;
-  font-size: var(--text-lg);
+  font-weight: 600;
+  font-size: var(--text-md);
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
 
 .you,
 .today {
-  padding: 0 var(--space-1);
-  font-size: var(--text-xs);
-  letter-spacing: 0.08em;
-  border: 1px solid currentColor;
+  padding: 1px var(--space-1);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  line-height: 1.4;
 }
 
 .you {
-  color: var(--text-muted);
+  border: 1px solid var(--surface-border);
 }
 
 .today {
-  color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-contrast);
 }
 
 .latest {
@@ -93,8 +93,8 @@
 }
 
 .daysUnit {
-  font-size: var(--text-xs);
-  letter-spacing: 0.08em;
+  font-size: 10px;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--text-muted);
 }
