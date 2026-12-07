@@ -40,7 +40,8 @@ export default function Stats() {
     return { boards, board, logs, rank, unknownBoard: false };
   }, `${boardId}:${user?.id}`);
 
-  if (!data) return null;
+  const header = <Header kicker="The numbers don't lie" title="My stats" />;
+  if (!data) return <section className={styles.container}>{header}</section>;
 
   const { boards, board, logs, rank, unknownBoard } = data;
   const summary = summarize(logs, today);
@@ -51,7 +52,7 @@ export default function Stats() {
 
   return (
     <section className={styles.container}>
-      <Header kicker="The numbers don't lie" title="My stats" />
+      {header}
 
       {boards.length > 0 && (
         <div className={styles.filter}>
@@ -61,7 +62,7 @@ export default function Stats() {
           <select
             id="stats-board"
             className={styles.select}
-            value={board?.id ?? ''}
+            value={unknownBoard ? '' : (boardId ?? '')}
             onChange={(e) => selectBoard(e.target.value)}
           >
             <option value="">All my logs</option>

@@ -6,7 +6,7 @@
 
 .row {
   display: grid;
-  grid-template-columns: 2.4ch auto 1fr auto;
+  grid-template-columns: auto auto 1fr auto;
   align-items: center;
   gap: var(--space-3);
   padding: var(--space-3) var(--space-2);
@@ -25,6 +25,7 @@
   font-size: var(--text-xl);
   line-height: 1;
   font-variant-numeric: tabular-nums;
+  min-width: 2ch;
 }
 
 .first {
