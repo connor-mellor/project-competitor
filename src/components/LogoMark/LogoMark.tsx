@@ -7,83 +7,89 @@ type LogoMarkProps = {
 };
 
 /**
- * The Gymster badge: a double hexagon with the gerbil (cap, headphones) behind a barbell.
- * Ink is `currentColor`; the stencil gaps use `--logo-paper` (defaults to the page colour), so set
- * that on whatever surface the mark sits on.
+ * The Gymster mark: the gerbil face-on, in cap and headphones, holding a barbell. Stencil style
+ * like the original badge. Ink is `currentColor`; the stencil gaps use `--logo-paper` (defaults
+ * to the page colour), so set that on whatever surface the mark sits on.
  */
 export default function LogoMark({ className = '', title }: LogoMarkProps) {
   const a11y = title ? { role: 'img', 'aria-label': title } : { 'aria-hidden': true };
   const ink = styles.ink;
   const inkGap = `${styles.ink} ${styles.gap}`;
+  const paper = styles.paper;
   return (
     <svg viewBox="0 0 120 120" className={`${styles.mark} ${className}`} {...a11y}>
-      {/* double hexagon frame */}
-      <polygon
-        className={styles.rule}
-        strokeWidth="6"
-        points="60,5 107.6,32.5 107.6,87.5 60,115 12.4,87.5 12.4,32.5"
-      />
-      <polygon
-        className={styles.rule}
-        strokeWidth="2.5"
-        points="60,15 98.9,37.5 98.9,82.5 60,105 21.1,82.5 21.1,37.5"
-      />
+      {/* feet, body, belly */}
+      <ellipse className={inkGap} cx="47" cy="109" rx="9" ry="5" />
+      <ellipse className={inkGap} cx="73" cy="109" rx="9" ry="5" />
+      <ellipse className={inkGap} cx="60" cy="88" rx="25" ry="22" />
+      <ellipse className={paper} cx="60" cy="98" rx="9" ry="8" />
 
-      {/* gerbil: tail, body, belly */}
-      <path
-        className={ink}
-        d="M46 94 C 34 96, 29 88, 31 81 C 32 78, 35 79, 35 81 C 34 87, 38 90, 46 89 Z"
+      {/* ears */}
+      <ellipse className={inkGap} cx="37" cy="31" rx="5.5" ry="7.5" transform="rotate(-25 37 31)" />
+      <ellipse
+        className={paper}
+        cx="37"
+        cy="31.5"
+        rx="2.2"
+        ry="4"
+        transform="rotate(-25 37 31.5)"
       />
-      <path
-        className={inkGap}
-        d="M58 54 C 72 54, 79 66, 79 79 C 79 90, 71 97, 60 97 C 49 97, 42 90, 42 80 C 42 66, 47 54, 58 54 Z"
-      />
-      <path
-        className={styles.paper}
-        d="M70 60 C 77 66, 80 77, 77 87 C 75 92, 70 94, 67 92 C 70 82, 71 70, 70 60 Z"
-      />
-      {/* ear, head */}
-      <circle className={inkGap} cx="48" cy="29" r="6.5" />
-      <circle className={styles.paper} cx="48" cy="29" r="2.8" />
+      <ellipse className={inkGap} cx="83" cy="31" rx="5.5" ry="7.5" transform="rotate(25 83 31)" />
+      <ellipse className={paper} cx="83" cy="31.5" rx="2.2" ry="4" transform="rotate(25 83 31.5)" />
+
+      {/* head with chubby cheeks */}
       <path
         className={inkGap}
-        d="M62 27 C 76 27, 84 36, 85 44 C 86 51, 81 56, 72 57 C 58 58, 45 53, 45 43 C 45 34, 51 27, 62 27 Z"
+        d="M60 29 C 76 29, 86 38, 88 50 C 91 60, 88 72, 76 75 C 68 77, 52 77, 44 75 C 32 72, 29 60, 32 50 C 34 38, 44 29, 60 29 Z"
       />
-      {/* snout, buck teeth, nose, mouth, whiskers, eye */}
-      <ellipse className={styles.paper} cx="76" cy="49" rx="10" ry="7" />
+      {/* cap: crown, then the brim seen from the front */}
+      <path className={inkGap} d="M37 44 C 37 20, 83 20, 83 44 Z" />
+      <path className={inkGap} d="M31 45 C 42 38, 78 38, 89 45 C 80 50, 40 50, 31 45 Z" />
+      {/* headphones */}
+      <path className={styles.bandGap} d="M33 52 C 28 14, 92 14, 87 52" />
+      <path className={styles.band} d="M33 52 C 28 14, 92 14, 87 52" />
+      <rect className={inkGap} x="26" y="46" width="10" height="16" rx="4" />
+      <rect className={inkGap} x="84" y="46" width="10" height="16" rx="4" />
+
+      {/* eyes */}
+      <circle className={paper} cx="49" cy="55" r="4" />
+      <circle className={ink} cx="49.5" cy="55.5" r="2.2" />
+      <circle className={paper} cx="71" cy="55" r="4" />
+      <circle className={ink} cx="70.5" cy="55.5" r="2.2" />
+      {/* cheek band, nose, mouth, buck teeth, whiskers */}
+      <path
+        className={paper}
+        d="M36 63 C 40 58, 50 59, 60 60 C 70 59, 80 58, 84 63 C 85 69, 78 73, 70 73 C 66 73, 63 72, 60 72 C 57 72, 54 73, 50 73 C 42 73, 35 69, 36 63 Z"
+      />
+      <ellipse className={ink} cx="60" cy="61" rx="3.6" ry="2.6" />
+      <path
+        className={styles.line}
+        strokeWidth="1.4"
+        d="M60 63.5 L 60 65 M55 65 C 57.5 67.5, 60 66.5, 60 65 C 60 66.5, 62.5 67.5, 65 65"
+      />
       <rect
-        className={`${styles.paper} ${styles.outline}`}
-        x="80"
-        y="54"
-        width="3.6"
-        height="4.2"
+        className={`${paper} ${styles.outline}`}
+        x="57.6"
+        y="66.5"
+        width="4.8"
+        height="4.6"
         rx="0.8"
       />
-      <path className={styles.line} strokeWidth="0.9" d="M81.8 54.5 L 81.8 57.8" />
-      <circle className={ink} cx="85" cy="46" r="2.4" />
-      <path className={styles.line} strokeWidth="1.4" d="M85 48.5 C 85 52, 82 53, 79 51.5" />
-      <path className={styles.line} strokeWidth="1" d="M80 47.5 L 94 45 M80 50 L 94 51.5" />
-      <circle className={styles.paper} cx="72" cy="40.5" r="2.6" />
-      <circle className={ink} cx="72.8" cy="40.5" r="1.4" />
-      {/* cap: brim, crown */}
+      <path className={styles.line} strokeWidth="0.9" d="M60 67 L 60 70.6" />
       <path
-        className={inkGap}
-        d="M58 31 L 86 31 C 90 31, 91 34, 89 35.5 C 88 36.5, 86 36.5, 84 36.5 L 58 36.5 Z"
+        className={styles.line}
+        strokeWidth="1"
+        d="M52 64 L 40 62 M52 66.5 L 40 68 M68 64 L 80 62 M68 66.5 L 80 68"
       />
-      <path className={ink} d="M47 35 C 48 24, 57 20, 65 22 C 72 24, 76 29, 76 34 L 47 34 Z" />
-      {/* headphones */}
-      <path className={styles.bandGap} d="M49 41 C 45 30, 51 21, 61 21" />
-      <path className={styles.band} d="M49 41 C 45 30, 51 21, 61 21" />
-      <rect className={inkGap} x="44" y="38" width="8.5" height="12" rx="3" />
 
-      {/* barbell across the frame, paws on the bar */}
-      <rect className={inkGap} x="3" y="78" width="114" height="4" rx="2" />
-      <rect className={inkGap} x="12" y="66" width="7" height="28" rx="2" />
-      <rect className={inkGap} x="19.5" y="70" width="5" height="20" rx="1.5" />
-      <rect className={inkGap} x="101" y="66" width="7" height="28" rx="2" />
-      <rect className={inkGap} x="95.5" y="70" width="5" height="20" rx="1.5" />
-      <ellipse className={inkGap} cx="56" cy="80" rx="4" ry="3.2" />
-      <ellipse className={inkGap} cx="68" cy="80" rx="4" ry="3.2" />
+      {/* barbell and paws */}
+      <rect className={inkGap} x="4" y="85.5" width="112" height="5" rx="2.5" />
+      <rect className={inkGap} x="7" y="72" width="7" height="32" rx="2" />
+      <rect className={inkGap} x="14.5" y="76" width="5" height="24" rx="1.5" />
+      <rect className={inkGap} x="106" y="72" width="7" height="32" rx="2" />
+      <rect className={inkGap} x="100.5" y="76" width="5" height="24" rx="1.5" />
+      <ellipse className={inkGap} cx="46" cy="88" rx="5" ry="4" />
+      <ellipse className={inkGap} cx="74" cy="88" rx="5" ry="4" />
     </svg>
   );
 }

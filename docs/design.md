@@ -5,8 +5,8 @@ squat rack, printed in one ink and one spot colour on newsprint and stamped with
 mascot. It's warm, flat, minimal and a bit funny. The **Gymster gerbil**
 is the club mascot and appears as a rubber stamp, never as a glossy illustration.
 
-**Logo:** `LogoMark` (`src/components/LogoMark`, also `public/favicon.svg`) is a minimal SVG redraw
-of the original badge: double hexagon, gerbil in cap and headphones behind a barbell, no wordmark.
+**Logo:** `LogoMark` (`src/components/LogoMark`, also `public/favicon.svg`) is a minimal SVG mark: the
+gerbil face-on in cap and headphones, holding a barbell. No hexagon frame, no wordmark.
 It draws in `currentColor`; its stencil gaps use `--logo-paper` (default `--bg`). The raster
 originals in `src/assets/images/` (relabelled GYMSTER) are kept as brand assets, not used in the UI.
 
