@@ -51,7 +51,7 @@ export default function Stats() {
 
   return (
     <section className={styles.container}>
-      <Header titleSectionOne="MY" titleSectionTwo="STATS" subtitle="The numbers don't lie" />
+      <Header kicker="The numbers don't lie" title="My stats" />
 
       {boards.length > 0 && (
         <div className={styles.filter}>

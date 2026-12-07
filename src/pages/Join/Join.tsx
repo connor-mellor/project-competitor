@@ -27,7 +27,7 @@ export default function Join() {
 
   return (
     <section className={styles.container}>
-      <Header titleSectionOne="JOIN" titleSectionTwo="BOARD" subtitle={`Code ${code}`} />
+      <Header kicker={`Invite code ${code}`} title="Join board" />
       {error ? (
         <div className={styles.error}>
           <p role="alert">{error}</p>

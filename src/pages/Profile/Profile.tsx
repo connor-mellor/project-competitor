@@ -67,7 +67,7 @@ export default function Profile() {
 
   return (
     <section className={styles.container}>
-      <Header titleSectionOne="MY" titleSectionTwo="PROFILE" subtitle={user.email} />
+      <Header kicker={user.email} title="My profile" />
 
       <div className={styles.identity}>
         <HexBadge icon={user.icon} size="lg" />

@@ -33,7 +33,7 @@
   flex-direction: column;
   gap: var(--space-5);
   padding: var(--space-4);
-  border-top: 1px dashed var(--line-muted);
+  border-top: 1px dashed var(--surface-border);
 }
 
 .form {
@@ -62,7 +62,7 @@
   align-items: flex-start;
   gap: var(--space-2);
   padding-top: var(--space-4);
-  border-top: 1px dashed var(--line-muted);
+  border-top: 1px dashed var(--surface-border);
 }
 
 .groupTitle {
@@ -90,7 +90,7 @@
 }
 
 .member + .member {
-  border-top: 1px dashed var(--line-muted);
+  border-top: 1px dashed var(--surface-border);
 }
 
 .error {

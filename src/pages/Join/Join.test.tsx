@@ -44,7 +44,7 @@ describe('Invites and joining', () => {
     await type(labelled(c, 'Join with a code'), 'NOPE22');
     await submit(c.querySelector('form')!);
     expect(c.textContent).toMatch(/Invite code not found/);
-    expect(heading(c)).toBe('MY BOARDS');
+    expect(heading(c)).toBe('My boards');
   });
 
   it('joins via /join/:code and opens the board', async () => {

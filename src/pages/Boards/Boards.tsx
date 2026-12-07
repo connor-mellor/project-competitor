@@ -29,7 +29,7 @@ export default function Boards() {
 
   return (
     <section className={styles.container}>
-      <Header titleSectionOne="MY" titleSectionTwo="BOARDS" subtitle="Who's putting in the work" />
+      <Header kicker="Season standings" title="My boards" />
 
       <div className={styles.actions}>
         <Link to="/boards/new" className={buttonClassName('primary')}>

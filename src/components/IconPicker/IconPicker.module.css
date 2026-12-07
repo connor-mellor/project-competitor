@@ -25,7 +25,7 @@
   place-items: center;
   height: var(--tap);
   font-size: var(--text-lg);
-  border: var(--border-width) solid var(--line-muted);
+  border: var(--border-width) solid var(--surface-border);
   cursor: pointer;
 }
 

@@ -16,9 +16,9 @@ describe('App routing', () => {
     it.each([
       ['/', 'Did you train today?'],
       ['/today', 'Did you train today?'],
-      ['/boards', 'MY BOARDS'],
-      ['/stats', 'MY STATS'],
-      ['/profile', 'MY PROFILE'],
+      ['/boards', 'My boards'],
+      ['/stats', 'My stats'],
+      ['/profile', 'My profile'],
       ['/dashboard', 'Did you train today?'], // removed routes fall back to /today
     ])('%s renders %s', async (path, title) => {
       expect(heading(await renderApp(path))).toBe(title);
@@ -37,7 +37,7 @@ describe('App routing', () => {
       expect(c.querySelector('nav [inert], nav button[aria-expanded]')).toBeNull();
       await click(c.querySelector('nav a[href="/stats"]')!);
       expect(current()).toBe('/stats');
-      expect(heading(c)).toBe('MY STATS');
+      expect(heading(c)).toBe('My stats');
     });
 
     it('has a skip link to the main content', async () => {

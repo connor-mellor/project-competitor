@@ -11,7 +11,7 @@ describe('New board page', () => {
   it('is reachable from the boards page', async () => {
     const c = await renderApp('/boards');
     await click(byText(c, 'a', '+ New board'));
-    expect(heading(c)).toBe('NEW BOARD');
+    expect(heading(c)).toBe('New board');
   });
 
   it('creates a board and opens it', async () => {
@@ -31,13 +31,13 @@ describe('New board page', () => {
       role: 'owner',
       ends_at: addDays(toDateString(), 30),
     });
-    expect(heading(c)).not.toBe('NEW BOARD');
+    expect(heading(c)).not.toBe('New board');
   });
 
   it('shows validation errors inline', async () => {
     const c = await renderApp('/boards/new');
     await submit(c.querySelector('form')!);
     expect(text(c.querySelector('[role="alert"]'))).toMatch(/1–40 characters/);
-    expect(heading(c)).toBe('NEW BOARD');
+    expect(heading(c)).toBe('New board');
   });
 });

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import BoardSnapshot from '@/components/BoardSnapshot';
 import Button from '@/components/Button';
+import Header from '@/components/Header';
 import ConfirmButton from '@/components/ConfirmButton';
 import LogForm from '@/components/LogForm';
 import LoggedCard from '@/components/LoggedCard';
@@ -38,10 +39,8 @@ export default function Today() {
 
   return (
     <section className={styles.container}>
-      <header className={styles.header}>
-        <p className={styles.date}>{dateLabel}</p>
-        <h1 className={styles.title}>{todayLog ? 'Done for today' : 'Did you train today?'}</h1>
-        <p className={styles.streak}>
+      <Header kicker={dateLabel} title={todayLog ? 'Done for today' : 'Did you train today?'}>
+        <span className={styles.streak}>
           {streak > 0 ? (
             <>
               <strong>{streak}</strong>-day streak{!todayLog && ' — keep it alive'}
@@ -49,8 +48,8 @@ export default function Today() {
           ) : (
             'Start a streak today'
           )}
-        </p>
-      </header>
+        </span>
+      </Header>
 
       {formOpen ? (
         <LogForm

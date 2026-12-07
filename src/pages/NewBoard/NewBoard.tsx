@@ -34,7 +34,7 @@ export default function NewBoard() {
 
   return (
     <section className={styles.container}>
-      <Header titleSectionOne="NEW" titleSectionTwo="BOARD" subtitle="Rally the crew" />
+      <Header kicker="Rally the crew" title="New board" />
 
       <form onSubmit={handleSubmit} className={styles.form} noValidate>
         <Input

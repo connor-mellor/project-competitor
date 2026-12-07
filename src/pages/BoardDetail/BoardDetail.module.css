@@ -21,27 +21,9 @@
   color: var(--accent);
 }
 
-.header {
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
-}
-
-.title {
-  font-size: clamp(var(--text-xl), 8vw, var(--text-2xl));
-  overflow-wrap: anywhere;
-}
-
-.meta {
-  color: var(--text-muted);
-  font-size: var(--text-sm);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
 .ended {
   padding: var(--space-3) var(--space-4);
-  border: var(--border-width) dashed var(--line-muted);
+  border: var(--border-width) dashed var(--surface-border);
   color: var(--text-muted);
   text-transform: uppercase;
   letter-spacing: 0.08em;

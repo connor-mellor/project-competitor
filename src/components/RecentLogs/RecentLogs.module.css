@@ -10,7 +10,7 @@
 }
 
 .row + .row {
-  border-top: 1px dashed var(--line-muted);
+  border-top: 1px dashed var(--surface-border);
 }
 
 .when {

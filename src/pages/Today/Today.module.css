@@ -4,30 +4,11 @@
   gap: var(--space-6);
 }
 
-.header {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  text-align: center;
-}
-
-.date {
-  font-size: var(--text-xs);
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
-
-.title {
-  font-size: clamp(var(--text-xl), 9vw, 48px);
-}
-
 .streak {
   font-size: var(--text-sm);
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--text-muted);
+  color: var(--text);
 }
 
 .streak strong {
@@ -63,7 +44,7 @@
 }
 
 .boardList li + li {
-  border-top: 1px dashed var(--line-muted);
+  border-top: 1px dashed var(--surface-border);
 }
 
 .noBoards {

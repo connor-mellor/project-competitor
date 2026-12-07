@@ -21,7 +21,7 @@
 }
 
 .list li + li {
-  border-top: 1px dashed var(--line-muted);
+  border-top: 1px dashed var(--surface-border);
 }
 
 .row {
@@ -71,7 +71,7 @@
 
 .empty {
   padding: var(--space-6) var(--space-4);
-  border: var(--border-width) dashed var(--line-muted);
+  border: var(--border-width) dashed var(--surface-border);
   text-align: center;
 }
 

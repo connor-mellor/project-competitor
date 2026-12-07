@@ -1,7 +1,7 @@
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import BoardSettings from '@/components/BoardSettings';
 import CountdownBar from '@/components/CountdownBar';
-import HexBadge from '@/components/HexBadge';
+import Header from '@/components/Header';
 import InvitePanel from '@/components/InvitePanel';
 import Scoreboard from '@/components/Scoreboard';
 import { useAuth } from '@/hooks/AuthContext';
@@ -47,16 +47,15 @@ export default function BoardDetail() {
         ← Boards
       </Link>
 
-      <header className={styles.header}>
-        <HexBadge icon={board.icon} size="lg" />
-        <div>
-          <h1 className={styles.title}>{board.name}</h1>
-          <p className={styles.meta}>
-            {board.member_count} {board.member_count === 1 ? 'member' : 'members'} ·{' '}
-            {daysLeftLabel(board, today)}
-          </p>
-        </div>
-      </header>
+      <Header
+        kicker={
+          <>
+            <span aria-hidden="true">{board.icon}</span> {board.member_count}{' '}
+            {board.member_count === 1 ? 'member' : 'members'} · {daysLeftLabel(board, today)}
+          </>
+        }
+        title={board.name}
+      />
 
       {board.ends_at && !ended && <CountdownBar endsAt={board.ends_at} />}
       {ended && <p className={styles.ended}>This board has ended. Final standings below.</p>}

@@ -50,7 +50,7 @@ describe('Board management (owner)', () => {
   it('deletes the board and returns to the list', async () => {
     const c = await renderApp('/boards/board-office');
     await confirm(c, 'Delete board');
-    expect(heading(c)).toBe('MY BOARDS');
+    expect(heading(c)).toBe('My boards');
     expect((await listMyBoards()).map((b) => b.id)).toEqual(['board-house']);
   });
 });
@@ -64,7 +64,7 @@ describe('Board management (member)', () => {
     const c = await renderApp('/boards/board-house');
     expect(c.textContent).not.toMatch(/Board settings/);
     await confirm(c, 'Leave board');
-    expect(heading(c)).toBe('MY BOARDS');
+    expect(heading(c)).toBe('My boards');
     expect((await listMyBoards()).map((b) => b.id)).toEqual(['board-office']);
   });
 });
