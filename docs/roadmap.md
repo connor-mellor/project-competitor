@@ -95,7 +95,7 @@ M3 verified by jsdom page tests only; check heatmap sizing at 375px by eye.
 
 | ID   | Task                                                                            | Status | Deps       |
 | ---- | ------------------------------------------------------------------------------- | ------ | ---------- |
-| M4-1 | Login/sign-up restyle and mock sign-up                                          | todo   | M0-3, M0-4 |
+| M4-1 | Login/sign-up restyle and mock sign-up                                          | done   | M0-3, M0-4 |
 | M4-2 | Responsive pass (375px → desktop) and a11y pass                                 | todo   | M1, M2, M3 |
 | M4-3 | Remove dead code (legacy CSS aliases, helpers/test.ts, emojis, Supabase client) | todo   | M1, M2, M3 |
 
