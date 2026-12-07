@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import Button from '@/components/Button';
 import Input from '@/components/Input';
-import GymboardLogo from '@/assets/images/gymster-dark.png';
+import LogoMark from '@/components/LogoMark';
 import { useAuth } from '@/hooks/AuthContext';
 import styles from './LoginForm.module.css';
 
@@ -45,7 +45,7 @@ export default function LoginForm() {
 
   return (
     <main className={styles.wrapper}>
-      <img src={GymboardLogo} alt="Gymboard" className={styles.logo} />
+      <LogoMark title="Gymster" className={styles.logo} />
 
       <section className={styles.card} aria-labelledby="auth-title">
         <h1 id="auth-title" className={styles.title}>

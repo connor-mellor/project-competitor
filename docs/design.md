@@ -2,10 +2,15 @@
 
 The app should feel like a **1980s gym noticeboard**: the standings sheet pinned by the
 squat rack, printed in one ink and one spot colour on newsprint and stamped with the club
-mascot. It's warm, flat, minimal and a bit funny. The **Gymboard gerbil** (`src/assets/images/gymster-dark.png`)
+mascot. It's warm, flat, minimal and a bit funny. The **Gymster gerbil**
 is the club mascot and appears as a rubber stamp, never as a glossy illustration.
 
-Chosen from three directions on 2026-12-07 (canvas: "Gymboard design directions"). The
+**Logo:** `LogoMark` (`src/components/LogoMark`, also `public/favicon.svg`) is a minimal SVG redraw
+of the original badge: double hexagon, gerbil in cap and headphones behind a barbell, no wordmark.
+It draws in `currentColor`; its stencil gaps use `--logo-paper` (default `--bg`). The raster
+originals in `src/assets/images/` (relabelled GYMSTER) are kept as brand assets, not used in the UI.
+
+Chosen from three directions on 2026-12-07 (canvas: "Gymboard design directions", made before the rename). The
 rejected "Hamster Wheel" direction's wheel motif is reserved for XP/levels (see `roadmap.md`, Later).
 
 ## Principles

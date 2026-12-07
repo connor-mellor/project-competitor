@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import GymboardLogo from '@/assets/images/gymster-dark.png';
+import LogoMark from '@/components/LogoMark';
 import styles from './Header.module.css';
 
 type HeaderProps = {
@@ -18,7 +18,7 @@ export default function Header({ title, kicker, stamp = true, children }: Header
       {kicker && <p className={styles.kicker}>{kicker}</p>}
       <h1 className={styles.title}>{title}</h1>
       {children && <div className={styles.extra}>{children}</div>}
-      {stamp && <img src={GymboardLogo} alt="" className={styles.stamp} aria-hidden="true" />}
+      {stamp && <LogoMark className={styles.stamp} />}
     </header>
   );
 }

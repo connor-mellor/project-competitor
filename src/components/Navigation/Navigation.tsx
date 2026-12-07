@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { BarChart3, CalendarCheck, Trophy, User } from 'lucide-react';
-import GymboardLogo from '@/assets/images/gymster-dark.png';
+import LogoMark from '@/components/LogoMark';
 import styles from './Navigation.module.css';
 
 type NavItem = {
@@ -21,9 +21,9 @@ const items: NavItem[] = [
 export default function Navigation() {
   return (
     <header className={styles.bar}>
-      <Link to="/today" className={styles.brand} aria-label="Gymboard home">
-        <img src={GymboardLogo} alt="" className={styles.logo} />
-        <span className={styles.wordmark}>Gymboard</span>
+      <Link to="/today" className={styles.brand} aria-label="Gymster home">
+        <LogoMark className={styles.logo} />
+        <span className={styles.wordmark}>Gymster</span>
       </Link>
       <nav aria-label="Main" className={styles.tabs}>
         {items.map((item) => (

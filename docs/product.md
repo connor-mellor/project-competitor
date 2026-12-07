@@ -2,7 +2,7 @@
 
 ## One-liner
 
-Gymboard is a shared check-in board: log that you trained today, see who else did, and
+Gymster is a shared check-in board: log that you trained today, see who else did, and
 compete with friends on who shows up most.
 
 ## Who it's for

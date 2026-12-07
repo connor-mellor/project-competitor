@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <style>
+    .ink { fill: #2a2622; }
+    .paper { fill: #ece4d4; }
+    .gap { stroke: #ece4d4; stroke-width: 2.5; stroke-linejoin: round; }
+    .rule { fill: none; stroke: #2a2622; stroke-linejoin: round; }
+  </style>
+  <!-- paper-filled badge so it reads on any tab colour -->
+  <polygon fill="#ece4d4" points="60,5 107.6,32.5 107.6,87.5 60,115 12.4,87.5 12.4,32.5"/>
+  <!-- double hexagon frame -->
+  <polygon class="rule" stroke-width="6" points="60,5 107.6,32.5 107.6,87.5 60,115 12.4,87.5 12.4,32.5"/>
+  <polygon class="rule" stroke-width="2.5" points="60,15 98.9,37.5 98.9,82.5 60,105 21.1,82.5 21.1,37.5"/>
+
+  <!-- gerbil: tail, body, belly, head, cheek, nose, eye -->
+  <path class="ink" d="M46 94 C 34 96, 29 88, 31 81 C 32 78, 35 79, 35 81 C 34 87, 38 90, 46 89 Z"/>
+  <path class="ink gap" d="M58 54 C 72 54, 79 66, 79 79 C 79 90, 71 97, 60 97 C 49 97, 42 90, 42 80 C 42 66, 47 54, 58 54 Z"/>
+  <path class="paper" d="M70 60 C 77 66, 80 77, 77 87 C 75 92, 70 94, 67 92 C 70 82, 71 70, 70 60 Z"/>
+  <!-- ear behind the cap -->
+  <circle class="ink gap" cx="48" cy="29" r="6.5"/>
+  <circle class="paper" cx="48" cy="29" r="2.8"/>
+  <path class="ink gap" d="M62 27 C 76 27, 84 36, 85 44 C 86 51, 81 56, 72 57 C 58 58, 45 53, 45 43 C 45 34, 51 27, 62 27 Z"/>
+  <!-- snout patch, button nose, buck teeth, whiskers -->
+  <ellipse class="paper" cx="76" cy="49" rx="10" ry="7"/>
+  <rect class="paper" x="80" y="54" width="3.6" height="4.2" rx="0.8" stroke="#2a2622" stroke-width="1.2"/>
+  <path fill="none" stroke="#2a2622" stroke-width="1" d="M81.75 54.5 L 81.75 58.5"/>
+  <circle class="ink" cx="85" cy="46" r="2.4"/>
+  <path fill="none" stroke="#2a2622" stroke-width="1.4" stroke-linecap="round" d="M85 48.5 C 85 52, 82 53, 79 51.5"/>
+  <path fill="none" stroke="#2a2622" stroke-width="1" stroke-linecap="round" d="M80 47.5 L 94 45 M80 50 L 94 51.5"/>
+  <circle class="paper" cx="72" cy="40.5" r="2.6"/>
+  <circle class="ink" cx="72.8" cy="40.5" r="1.4"/>
+  <!-- cap: brim then crown -->
+  <path class="ink gap" d="M58 31 L 86 31 C 90 31, 91 34, 89 35.5 C 88 36.5, 86 36.5, 84 36.5 L 58 36.5 Z"/>
+  <path class="ink" d="M47 35 C 48 24, 57 20, 65 22 C 72 24, 76 29, 76 34 L 47 34 Z"/>
+  <!-- headphones -->
+  <path fill="none" stroke="#ece4d4" stroke-width="5.5" stroke-linecap="round" d="M49 41 C 45 30, 51 21, 61 21"/>
+  <path fill="none" stroke="#2a2622" stroke-width="2.6" stroke-linecap="round" d="M49 41 C 45 30, 51 21, 61 21"/>
+  <rect class="ink gap" x="44" y="38" width="8.5" height="12" rx="3"/>
+
+  <!-- barbell across the frame -->
+  <rect class="ink gap" x="3" y="78" width="114" height="4" rx="2"/>
+  <rect class="ink gap" x="12" y="66" width="7" height="28" rx="2"/>
+  <rect class="ink gap" x="19.5" y="70" width="5" height="20" rx="1.5"/>
+  <rect class="ink gap" x="101" y="66" width="7" height="28" rx="2"/>
+  <rect class="ink gap" x="95.5" y="70" width="5" height="20" rx="1.5"/>
+  <!-- paws on the bar -->
+  <ellipse class="ink gap" cx="56" cy="80" rx="4" ry="3.2"/>
+  <ellipse class="ink gap" cx="68" cy="80" rx="4" ry="3.2"/>
+</svg>

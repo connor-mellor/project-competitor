@@ -1,4 +1,4 @@
-# Gymboard
+# Gymster
 
 Log your workouts, join boards with friends, and compete on who shows up most.
 

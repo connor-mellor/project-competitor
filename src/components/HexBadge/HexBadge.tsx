@@ -8,7 +8,7 @@ type HexBadgeProps = {
   label?: string;
 };
 
-/** Hexagon frame for board icons and avatars — echoes the Gymboard logo. */
+/** Hexagon frame for board icons and avatars — echoes the Gymster logo. */
 export default function HexBadge({ icon, size = 'md', active = false, label }: HexBadgeProps) {
   return (
     <span

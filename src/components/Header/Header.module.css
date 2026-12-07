@@ -1,4 +1,5 @@
 .header {
+  --stamp-size: clamp(112px, 30vw, 140px);
   position: relative;
   display: flex;
   flex-direction: column;
@@ -8,8 +9,8 @@
 }
 
 .withStamp {
-  padding-right: 104px;
-  min-height: 120px;
+  padding-right: calc(var(--stamp-size) + var(--space-2));
+  min-height: calc(var(--stamp-size) + var(--space-4));
 }
 
 .kicker {
@@ -31,16 +32,13 @@
   color: var(--text-muted);
 }
 
-/* The logo, inverted and multiplied onto the paper like a rubber stamp. */
+/* The badge, stamped onto the paper. */
 .stamp {
   position: absolute;
   top: var(--space-2);
   right: var(--space-2);
-  width: 96px;
-  height: 96px;
-  filter: invert(1) grayscale(1) contrast(1.2);
-  mix-blend-mode: multiply;
-  transform: rotate(8deg);
-  opacity: 0.85;
+  width: var(--stamp-size);
+  height: var(--stamp-size);
+  transform: rotate(6deg);
   pointer-events: none;
 }

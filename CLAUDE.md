@@ -1,4 +1,4 @@
-# Gymboard
+# Gymster
 
 Social workout check-in app. People sign in, create or join **boards** with friends or
 colleagues, and log each day they've exercised (what they did, plus an optional note). Boards
