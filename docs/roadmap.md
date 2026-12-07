@@ -120,7 +120,7 @@ Direction C, chosen 2026-12-07. The spec is `design.md`.
 | M5-1 | Poster tokens, fonts, halftone page, base UI          | done   | –    |
 | M5-2 | Bottom tab bar (phone) / top bar (wide) nav           | done   | M5-1 |
 | M5-3 | Poster page header with gerbil stamp; restyle pages   | done   | M5-2 |
-| M5-4 | Gerbil voice (`lib/gerbil.ts`) in nudges/empty states | todo   | M5-3 |
+| M5-4 | Gerbil voice (`lib/gerbil.ts`) in nudges/empty states | done   | M5-3 |
 
 **M5-1**: new tokens and fonts, halftone `body`, and Button, Input, Panel, StatTile, HexBadge,
 Scoreboard, Heatmap and LoggedCard restyled to spec. _AC:_ no hex outside `theme.css`; text
@@ -130,7 +130,9 @@ hidden or off-screen links; the active tab is `aria-current`. **M5-3**: `Header`
 
 - title + optional stamp; every page and component that's still off-spec is restyled. **M5-4**:
   deterministic one-liners (same line all day) for the Today prompt, logged confirmation,
-  inactive members on a board (≥ 2 days) and empty states; unit-tested.
+  inactive members on a board (≥ 2 days) and empty states; unit-tested. _Note:_ grew into the coach gerbil on Today (user idea): a new SVG
+  mascot whose line follows your mood (fresh, logged, on fire, streak at risk, slacking), animated
+  on load and tap.
 
 ## Later (not MVP)
 

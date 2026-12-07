@@ -138,3 +138,18 @@ describe('Today page: boards snapshot', () => {
     expect(c.querySelector('[aria-labelledby="today-boards"] a[href="/boards"]')).not.toBeNull();
   });
 });
+
+describe('Today page: the gerbil', () => {
+  beforeEach(async () => {
+    await auth.signIn('alex@example.com', 'x'); // seed: streak alive, not logged today
+  });
+
+  it('speaks to your situation and gives another line when tapped', async () => {
+    const c = await renderApp('/today');
+    const bubble = () => text(c.querySelector('figcaption'));
+    const first = bubble();
+    expect(first.length).toBeGreaterThan(0);
+    await click(c.querySelector('button[aria-label="Ask the gerbil for another line"]')!);
+    expect(bubble()).not.toBe(first);
+  });
+});

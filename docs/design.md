@@ -64,8 +64,12 @@ Display: 40 / 28 / 20px, uppercase, slab. Body: 15px mono, 13px small, 11–12px
 - **Stat tile**: label above a big slab number, inside a 2px ink box.
 - **Heatmap**: square cells with 2px gaps. Empty = dashed/outlined, logged = red fill. Binary, no scale.
 - **Badges** (board icons, avatars): the hexagon from the logo, ink outline; red fill = logged today.
-- **Stamp**: the _LOGGED_ confirmation is a red rubber stamp that thumps in. It's the only
-  decorative animation.
+- **Stamp**: the _LOGGED_ confirmation is a red rubber stamp that thumps in.
+- **Coach gerbil** (`GerbilSays` + `GerbilArt`): on Today, an SVG gerbil in the logo’s stencil
+  style (ink silhouette, paper gaps, cap, headphones, belt) curling a dumbbell, beside a speech
+  bubble. Its mood follows your logging (`lib/gerbil.ts`). On load and on tap it does one rep
+  (dip and lift, two curls, a blink); tapping also gives the next line. Never loops. Red-ruled
+  bubble on a hot streak.
 - **Inputs**: fresh-paper fill, 2px ink border, red border on focus.
 - **Tab bar**: four equal ink-ruled cells. The active one is ink-filled with paper text.
 
@@ -74,4 +78,5 @@ Display: 40 / 28 / 20px, uppercase, slab. Body: 15px mono, 13px small, 11–12px
 - Add colours outside the tokens, fill a whole screen with red, or put red text on `--surface-raised`.
 - Use shadows, gradients, rounded corners, pills or emoji as decoration in headings.
 - Let the gerbil say more than one line per screen.
-- Animate anything except the button nudge, the stamp and route fades. Respect reduced motion.
+- Animate anything except the button nudge, the stamp, the coach gerbil’s rep and route fades.
+  Nothing loops. Respect reduced motion.

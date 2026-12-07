@@ -40,7 +40,7 @@ describe('Stats page (overall)', () => {
     await auth.signUp('fresh@example.com', 'secret1');
     const c = await renderApp('/stats');
     expect(tile(c, 'Total days')).toBe('0');
-    expect(c.textContent).toMatch(/No logs yet/);
+    expect(c.textContent).toMatch(/Nothing to count yet/);
   });
 });
 

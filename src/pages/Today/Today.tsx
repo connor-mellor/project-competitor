@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import BoardSnapshot from '@/components/BoardSnapshot';
 import Button from '@/components/Button';
 import Header from '@/components/Header';
+import GerbilSays from '@/components/GerbilSays';
 import ConfirmButton from '@/components/ConfirmButton';
 import LogForm from '@/components/LogForm';
 import LoggedCard from '@/components/LoggedCard';
@@ -10,7 +11,7 @@ import { useLoader } from '@/hooks/useLoader';
 import { useAuth } from '@/hooks/AuthContext';
 import { deleteTodayLog, getTodayLog, listLogs, listMyBoards } from '@/lib/mockDb';
 import { getStandings } from '@/lib/standings';
-import { parseDate, toDateString } from '@/lib/dates';
+import { daysBetween, parseDate, toDateString } from '@/lib/dates';
 import { currentStreak, isBoardEnded } from '@/lib/stats';
 import styles from './Today.module.css';
 
@@ -25,7 +26,12 @@ export default function Today() {
     const snapshots = await Promise.all(
       active.map(async (board) => ({ board, standings: await getStandings(board) }))
     );
-    return { todayLog, streak: currentStreak(logs, today), snapshots };
+    const last = logs.reduce<string | null>(
+      (max, l) => (!max || l.date > max ? l.date : max),
+      null
+    );
+    const daysSinceLast = last ? daysBetween(last, today) : null;
+    return { todayLog, streak: currentStreak(logs, today), daysSinceLast, snapshots };
   });
 
   const dateLabel = parseDate(toDateString()).toLocaleDateString('en-GB', {
@@ -35,11 +41,15 @@ export default function Today() {
   });
 
   if (!data) return null;
-  const { todayLog, streak, snapshots } = data;
+  const { todayLog, streak, daysSinceLast, snapshots } = data;
 
   return (
     <section className={styles.container}>
-      <Header kicker={dateLabel} title={todayLog ? 'Done for today' : 'Did you train today?'}>
+      <Header
+        stamp={false}
+        kicker={dateLabel}
+        title={todayLog ? 'Done for today' : 'Did you train today?'}
+      >
         <span className={styles.streak}>
           {streak > 0 ? (
             <>
@@ -50,6 +60,13 @@ export default function Today() {
           )}
         </span>
       </Header>
+
+      <GerbilSays
+        seed={`${toDateString()}:${user?.id ?? ''}`}
+        loggedToday={!!todayLog}
+        streak={streak}
+        daysSinceLast={daysSinceLast}
+      />
 
       {formOpen ? (
         <LogForm

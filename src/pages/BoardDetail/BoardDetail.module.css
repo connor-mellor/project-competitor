@@ -48,3 +48,9 @@
   font-size: var(--text-lg);
   text-transform: uppercase;
 }
+
+.nudge {
+  font-size: var(--text-sm);
+  font-style: italic;
+  color: var(--text-muted);
+}

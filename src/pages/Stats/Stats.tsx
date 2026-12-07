@@ -8,6 +8,7 @@ import StatTile from '@/components/StatTile';
 import { useAuth } from '@/hooks/AuthContext';
 import { useLoader } from '@/hooks/useLoader';
 import { listLogs, listMyBoards } from '@/lib/mockDb';
+import { GERBIL_EMPTY } from '@/lib/gerbil';
 import { getStandings } from '@/lib/standings';
 import { toDateString } from '@/lib/dates';
 import { ordinal } from '@/lib/format';
@@ -93,9 +94,7 @@ export default function Stats() {
       </div>
 
       {logs.length === 0 ? (
-        <p className={styles.empty}>
-          {board ? 'No logs on this board yet.' : 'No logs yet. Your stats fill in as you log.'}
-        </p>
+        <p className={styles.empty}>{board ? 'No logs on this board yet.' : GERBIL_EMPTY.stats}</p>
       ) : (
         <>
           <Panel title="Last 12 weeks">

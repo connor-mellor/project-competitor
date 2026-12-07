@@ -6,6 +6,7 @@ import { buttonClassName } from '@/components/Button';
 import { useAuth } from '@/hooks/AuthContext';
 import { useLoader } from '@/hooks/useLoader';
 import { listMyBoards } from '@/lib/mockDb';
+import { GERBIL_EMPTY } from '@/lib/gerbil';
 import { getStandings } from '@/lib/standings';
 import { toDateString } from '@/lib/dates';
 import { daysLeftLabel, ordinal } from '@/lib/format';
@@ -44,9 +45,7 @@ export default function Boards() {
       {boards && boards.length === 0 && (
         <div className={styles.empty}>
           <p className={styles.emptyTitle}>No boards yet</p>
-          <p className={styles.emptyText}>
-            Start one and invite your crew, or join with an invite code.
-          </p>
+          <p className={styles.emptyText}>{GERBIL_EMPTY.boards}</p>
         </div>
       )}
 
