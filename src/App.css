@@ -3,21 +3,19 @@
 }
 
 .content {
-  min-height: 100vh;
-  max-width: 760px;
+  max-width: 720px;
   margin: 0 auto;
-  padding: var(--space-7) var(--space-4) var(--space-6);
-  transition: margin-left 0.25s ease;
+  padding: var(--space-5) var(--space-4)
+    calc(var(--tabbar-height) + var(--space-6) + env(safe-area-inset-bottom));
 }
 
-.navBackdrop {
-  display: none;
+.content:focus {
+  outline: none;
 }
 
 @media (min-width: 769px) {
-  .navOpen .content {
-    margin-left: max(260px, calc((100vw - 760px) / 2));
-    max-width: min(760px, calc(100vw - 260px));
+  .content {
+    padding: var(--space-6) var(--space-5) var(--space-7);
   }
 }
 
@@ -27,32 +25,14 @@
   left: 50%;
   z-index: 200;
   padding: var(--space-2) var(--space-4);
-  background: var(--accent);
+  background: var(--text);
   color: var(--accent-contrast);
-  font-weight: 700;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   transform: translate(-50%, -200%);
 }
 
 .skipLink:focus {
   transform: translate(-50%, 0);
-}
-
-@media (max-width: 768px) {
-  .navBackdrop {
-    display: block;
-    position: fixed;
-    inset: 0;
-    background: rgb(0 0 0 / 0.6);
-    z-index: 99;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.25s ease;
-  }
-
-  .app.navOpen .navBackdrop {
-    opacity: 1;
-    pointer-events: auto;
-  }
 }

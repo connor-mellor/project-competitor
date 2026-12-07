@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import './App.css';
 
@@ -7,16 +6,13 @@ import RequireAuth from './components/RequireAuth';
 import { Today, Boards, NewBoard, BoardDetail, Join, Stats, Profile } from './pages';
 
 function App() {
-  const [navOpen, setNavOpen] = useState(false);
-
   return (
     <RequireAuth>
-      <div className={`app ${navOpen ? 'navOpen' : ''}`}>
+      <div className="app">
         <a href="#main" className="skipLink">
           Skip to content
         </a>
-        <Navigation open={navOpen} setOpen={setNavOpen} />
-        <div className="navBackdrop" onClick={() => setNavOpen(false)} />
+        <Navigation />
 
         <main id="main" className="content" tabIndex={-1}>
           <Routes>

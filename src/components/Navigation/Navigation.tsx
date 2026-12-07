@@ -1,13 +1,8 @@
-import { useEffect, type ReactNode } from 'react';
-import { NavLink } from 'react-router-dom';
-import { BarChart3, CalendarCheck, Menu, User, Users, X } from 'lucide-react';
+import type { ReactNode } from 'react';
+import { Link, NavLink } from 'react-router-dom';
+import { BarChart3, CalendarCheck, Trophy, User } from 'lucide-react';
 import GymboardLogo from '@/assets/images/gymster-dark.png';
 import styles from './Navigation.module.css';
-
-type NavigationProps = {
-  open: boolean;
-  setOpen: (open: boolean) => void;
-};
 
 type NavItem = {
   to: string;
@@ -15,60 +10,33 @@ type NavItem = {
   label: string;
 };
 
-const mainItems: NavItem[] = [
-  { to: '/today', icon: <CalendarCheck />, label: 'Today' },
-  { to: '/boards', icon: <Users />, label: 'Boards' },
-  { to: '/stats', icon: <BarChart3 />, label: 'Stats' },
+const items: NavItem[] = [
+  { to: '/today', icon: <CalendarCheck aria-hidden="true" />, label: 'Today' },
+  { to: '/boards', icon: <Trophy aria-hidden="true" />, label: 'Boards' },
+  { to: '/stats', icon: <BarChart3 aria-hidden="true" />, label: 'Stats' },
+  { to: '/profile', icon: <User aria-hidden="true" />, label: 'Profile' },
 ];
 
-const bottomItems: NavItem[] = [{ to: '/profile', icon: <User />, label: 'Profile' }];
-
-export default function Navigation({ open, setOpen }: NavigationProps) {
-  const closeOnMobile = () => {
-    if (window.matchMedia('(max-width: 768px)').matches) setOpen(false);
-  };
-
-  // Escape closes the nav.
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpen(false);
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [open, setOpen]);
-
-  const renderLink = (item: NavItem) => (
-    <NavLink
-      key={item.to}
-      to={item.to}
-      onClick={closeOnMobile}
-      className={({ isActive }) => `${styles.navLink} ${isActive ? styles.active : ''}`}
-    >
-      {item.icon}
-      {item.label}
-    </NavLink>
-  );
-
+/** Tab bar: fixed to the bottom on phones, a top bar with the logo on wider screens. */
+export default function Navigation() {
   return (
-    <nav className={`${styles.navigation} ${open ? styles.open : ''}`} aria-label="Main">
-      <button
-        className={styles.menuTab}
-        onClick={() => setOpen(!open)}
-        aria-label={open ? 'Close navigation' : 'Open navigation'}
-        aria-expanded={open}
-      >
-        {open ? <X /> : <Menu />}
-      </button>
-
-      {/* Off-screen while closed: inert keeps its links out of the tab order. */}
-      <div className={styles.scrollArea} inert={!open}>
-        <div className={styles.imageContainer}>
-          <img src={GymboardLogo} alt="Gymboard" />
-        </div>
-        <div className={styles.navLinks}>{mainItems.map(renderLink)}</div>
-        <div className={styles.bottomLinks}>{bottomItems.map(renderLink)}</div>
-      </div>
-    </nav>
+    <header className={styles.bar}>
+      <Link to="/today" className={styles.brand} aria-label="Gymboard home">
+        <img src={GymboardLogo} alt="" className={styles.logo} />
+        <span className={styles.wordmark}>Gymboard</span>
+      </Link>
+      <nav aria-label="Main" className={styles.tabs}>
+        {items.map((item) => (
+          <NavLink
+            key={item.to}
+            to={item.to}
+            className={({ isActive }) => `${styles.tab} ${isActive ? styles.active : ''}`}
+          >
+            {item.icon}
+            <span>{item.label}</span>
+          </NavLink>
+        ))}
+      </nav>
+    </header>
   );
 }

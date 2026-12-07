@@ -118,7 +118,7 @@ Direction C, chosen 2026-12-07. The spec is `design.md`.
 | ID   | Task                                                  | Status | Deps |
 | ---- | ----------------------------------------------------- | ------ | ---- |
 | M5-1 | Poster tokens, fonts, halftone page, base UI          | done   | –    |
-| M5-2 | Bottom tab bar (phone) / top bar (wide) nav           | todo   | M5-1 |
+| M5-2 | Bottom tab bar (phone) / top bar (wide) nav           | done   | M5-1 |
 | M5-3 | Poster page header with gerbil stamp; restyle pages   | todo   | M5-2 |
 | M5-4 | Gerbil voice (`lib/gerbil.ts`) in nudges/empty states | todo   | M5-3 |
 

@@ -1,4 +1,3 @@
-import { act } from 'react';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { auth } from '@/lib/mockDb';
 import { click, heading, renderApp } from '@/test/render';
@@ -31,20 +30,14 @@ describe('App routing', () => {
       expect(links).toEqual(['/today', '/boards', '/stats', '/profile']);
     });
 
-    it('keeps closed-nav links out of the tab order; opens and closes with Escape', async () => {
+    it('marks the current tab and moves between tabs', async () => {
       const c = await renderApp('/today');
-      const toggle = c.querySelector<HTMLButtonElement>('nav button[aria-expanded]')!;
-      const links = () => c.querySelector('nav a')!.parentElement!.parentElement!;
-      expect(links().hasAttribute('inert')).toBe(true);
-
-      await click(toggle);
-      expect(toggle.getAttribute('aria-expanded')).toBe('true');
-      expect(links().hasAttribute('inert')).toBe(false);
-
-      await act(async () => {
-        window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
-      });
-      expect(toggle.getAttribute('aria-expanded')).toBe('false');
+      const current = () => c.querySelector('nav a[aria-current="page"]')?.getAttribute('href');
+      expect(current()).toBe('/today');
+      expect(c.querySelector('nav [inert], nav button[aria-expanded]')).toBeNull();
+      await click(c.querySelector('nav a[href="/stats"]')!);
+      expect(current()).toBe('/stats');
+      expect(heading(c)).toBe('MY STATS');
     });
 
     it('has a skip link to the main content', async () => {
