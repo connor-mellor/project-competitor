@@ -37,7 +37,7 @@ colours, chunky type, hard edges, nothing glossy.
 Both fonts load from Google Fonts in `index.html`. Don't add more typefaces.
 
 Spacing (`--space-1`…`--space-7`: 4–48px), type sizes (`--text-xs`…`--text-2xl`) and `--tap` (44px)
-are also tokens. The legacy aliases at the bottom of `theme.css` exist only for pre-MVP components.
+are also tokens.
 
 ## Type scale
 

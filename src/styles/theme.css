@@ -35,17 +35,4 @@
   --text-2xl: 40px;
 
   --tap: 44px;
-
-  /* Legacy aliases used by pre-MVP components. Remove in M4-3. */
-  --muted: var(--text-muted);
-  --border: var(--line-muted);
-  --gold: var(--accent);
-  --silver: var(--text);
-  --bronze: var(--text-muted);
-  --green: var(--accent);
-  --orange: var(--accent);
-  --blue: var(--text);
-  --purple: var(--text);
-  --surface2: var(--surface-raised);
-  --rank-bg: var(--surface);
 }

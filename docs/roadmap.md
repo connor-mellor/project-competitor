@@ -97,7 +97,7 @@ M3 verified by jsdom page tests only; check heatmap sizing at 375px by eye.
 | ---- | ------------------------------------------------------------------------------- | ------- | ---------- |
 | M4-1 | Login/sign-up restyle and mock sign-up                                          | done    | M0-3, M0-4 |
 | M4-2 | Responsive pass (375px → desktop) and a11y pass                                 | blocked | M1, M2, M3 |
-| M4-3 | Remove dead code (legacy CSS aliases, helpers/test.ts, emojis, Supabase client) | todo    | M1, M2, M3 |
+| M4-3 | Remove dead code (legacy CSS aliases, helpers/test.ts, emojis, Supabase client) | done    | M1, M2, M3 |
 
 **M4-2** _blocked: needs a browser._ Static pass done: token contrast computed and fixed to AA
 (`--text-muted`, `--danger`), reduced-motion respected globally, skip link, closed nav made
@@ -105,6 +105,11 @@ M3 verified by jsdom page tests only; check heatmap sizing at 375px by eye.
 **Still to do by eye** at 375px, 768px and 1280px: Today activity grid, scoreboard rows with long
 names/notes, 12-week heatmap fit, stat tiles, nav toggle overlap with headers, login card.
 Unblock by connecting the Chrome extension (or a person checking) and fixing what turns up.
+
+**M4-3** _Note:_ removed the legacy CSS aliases, `src/helpers/`, `constants/emojis.ts` and the
+empty `RequireAuth.module.css`. **Kept on purpose:** `src/lib/supabaseClient.ts` and the
+`@supabase/supabase-js` dependency (ADR 0001: we may return to Supabase), `gymster-light.png`
+(brand asset for a future light mode) and `legacy-html/` (original app, reference only).
 
 ## Later (not MVP)
 
