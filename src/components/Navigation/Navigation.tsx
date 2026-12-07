@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { NavLink } from 'react-router-dom';
 import { BarChart3, CalendarCheck, Menu, User, Users, X } from 'lucide-react';
 import GymboardLogo from '@/assets/images/gymster-dark.png';
@@ -28,6 +28,16 @@ export default function Navigation({ open, setOpen }: NavigationProps) {
     if (window.matchMedia('(max-width: 768px)').matches) setOpen(false);
   };
 
+  // Escape closes the nav.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open, setOpen]);
+
   const renderLink = (item: NavItem) => (
     <NavLink
       key={item.to}
@@ -51,7 +61,8 @@ export default function Navigation({ open, setOpen }: NavigationProps) {
         {open ? <X /> : <Menu />}
       </button>
 
-      <div className={styles.scrollArea}>
+      {/* Off-screen while closed: inert keeps its links out of the tab order. */}
+      <div className={styles.scrollArea} inert={!open}>
         <div className={styles.imageContainer}>
           <img src={GymboardLogo} alt="Gymboard" />
         </div>

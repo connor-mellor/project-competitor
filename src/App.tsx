@@ -12,10 +12,13 @@ function App() {
   return (
     <RequireAuth>
       <div className={`app ${navOpen ? 'navOpen' : ''}`}>
+        <a href="#main" className="skipLink">
+          Skip to content
+        </a>
         <Navigation open={navOpen} setOpen={setNavOpen} />
         <div className="navBackdrop" onClick={() => setNavOpen(false)} />
 
-        <main className="content">
+        <main id="main" className="content" tabIndex={-1}>
           <Routes>
             <Route path="/" element={<Navigate to="/today" replace />} />
             <Route path="/today" element={<Today />} />

@@ -22,10 +22,10 @@ colours, chunky type, hard edges, nothing glossy.
 | `--surface`         | `#1e1e1e`                         | Panels, rows                                                |
 | `--surface-border`  | `#e8e8e8`                         | 2px outlines (logo off-white)                               |
 | `--text`            | `#e8e8e8`                         | Body text                                                   |
-| `--text-muted`      | `#8a8a8a`                         | Secondary text                                              |
+| `--text-muted`      | `#959595`                         | Secondary text (≥ 5:1 on all surfaces)                      |
 | `--accent`          | `#f2c230` (scoreboard amber)      | Logged state, primary button, rank 1                        |
 | `--accent-contrast` | `#151515`                         | Text on accent                                              |
-| `--danger`          | `#e5533d`                         | Destructive actions only                                    |
+| `--danger`          | `#f06a52`                         | Destructive actions only (≥ 4.9:1 on all surfaces)          |
 | `--radius`          | `2px`                             |                                                             |
 | `--border-width`    | `2px`                             | Outlines: `var(--border-width) solid var(--surface-border)` |
 | `--line-muted`      | `#3a3a3a`                         | Dashed row dividers                                         |

@@ -6,10 +6,10 @@
   --surface-border: #e8e8e8;
   --line-muted: #3a3a3a;
   --text: #e8e8e8;
-  --text-muted: #8a8a8a;
+  --text-muted: #959595; /* ≥ 5:1 on every surface (AA) */
   --accent: #f2c230;
   --accent-contrast: #151515;
-  --danger: #e5533d;
+  --danger: #f06a52; /* ≥ 4.9:1 on every surface (AA) */
 
   --radius: 2px;
   --border-width: 2px;

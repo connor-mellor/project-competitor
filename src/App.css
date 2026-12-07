@@ -17,7 +17,26 @@
 @media (min-width: 769px) {
   .navOpen .content {
     margin-left: max(260px, calc((100vw - 760px) / 2));
+    max-width: min(760px, calc(100vw - 260px));
   }
+}
+
+.skipLink {
+  position: absolute;
+  top: var(--space-2);
+  left: 50%;
+  z-index: 200;
+  padding: var(--space-2) var(--space-4);
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transform: translate(-50%, -200%);
+}
+
+.skipLink:focus {
+  transform: translate(-50%, 0);
 }
 
 @media (max-width: 768px) {

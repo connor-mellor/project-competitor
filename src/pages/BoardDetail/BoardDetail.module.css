@@ -6,6 +6,9 @@
 
 .back {
   align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
   font-weight: 700;
   font-size: var(--text-sm);
   letter-spacing: 0.08em;

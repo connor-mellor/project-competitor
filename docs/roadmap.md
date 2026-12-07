@@ -93,11 +93,18 @@ M3 verified by jsdom page tests only; check heatmap sizing at 375px by eye.
 
 ## M4: Polish
 
-| ID   | Task                                                                            | Status | Deps       |
-| ---- | ------------------------------------------------------------------------------- | ------ | ---------- |
-| M4-1 | Login/sign-up restyle and mock sign-up                                          | done   | M0-3, M0-4 |
-| M4-2 | Responsive pass (375px → desktop) and a11y pass                                 | todo   | M1, M2, M3 |
-| M4-3 | Remove dead code (legacy CSS aliases, helpers/test.ts, emojis, Supabase client) | todo   | M1, M2, M3 |
+| ID   | Task                                                                            | Status  | Deps       |
+| ---- | ------------------------------------------------------------------------------- | ------- | ---------- |
+| M4-1 | Login/sign-up restyle and mock sign-up                                          | done    | M0-3, M0-4 |
+| M4-2 | Responsive pass (375px → desktop) and a11y pass                                 | blocked | M1, M2, M3 |
+| M4-3 | Remove dead code (legacy CSS aliases, helpers/test.ts, emojis, Supabase client) | todo    | M1, M2, M3 |
+
+**M4-2** _blocked: needs a browser._ Static pass done: token contrast computed and fixed to AA
+(`--text-muted`, `--danger`), reduced-motion respected globally, skip link, closed nav made
+`inert` + Escape closes it, 44px back link, desktop overflow with the nav open fixed.
+**Still to do by eye** at 375px, 768px and 1280px: Today activity grid, scoreboard rows with long
+names/notes, 12-week heatmap fit, stat tiles, nav toggle overlap with headers, login card.
+Unblock by connecting the Chrome extension (or a person checking) and fixing what turns up.
 
 ## Later (not MVP)
 
